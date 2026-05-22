@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام قسم النشاط الطلابي - بوابة الأداء الرقمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <style>
+
+    :root{
+      --primary:#0f513f;
+      --primary2:#15745a;
+      --primary3:#1aa37a;
+      --gold:#c9a227;
+      --gold2:#f1d27a;
+      --ink:#10231d;
+      --text:#17211f;
+      --muted:#66736f;
+      --bg:#eef3f1;
+      --bg2:#f8faf9;
+      --card:rgba(255,255,255,.92);
+      --line:#d9e3df;
+      --soft:#e8f5ef;
+      --blue:#2563eb;
+      --red:#dc2626;
+      --amber:#d97706;
+      --purple:#7c3aed;
+      --radius:22px;
+      --shadow:0 18px 45px rgba(13,65,51,.10);
+      --shadow2:0 10px 25px rgba(15,35,29,.08);
+      --transition:all .22s ease;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Tajawal',Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 88% 4%,rgba(201,162,39,.20),transparent 24%),
+        radial-gradient(circle at 8% 12%,rgba(21,116,90,.18),transparent 28%),
+        linear-gradient(135deg,#edf5f1 0%,#f8faf9 52%,#eef3f1 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input,select{font-family:inherit}.hidden{display:none!important}
+    ::selection{background:rgba(201,162,39,.35)}
+
+    .login{
+      min-height:100vh;display:grid;place-items:center;padding:28px;
+      background:
+        linear-gradient(135deg,rgba(7,45,35,.96),rgba(15,81,63,.88)),
+        radial-gradient(circle at top right,rgba(241,210,122,.45),transparent 34%);
+      position:relative;overflow:hidden;
+    }
+    .login:before,.login:after{content:"";position:absolute;border-radius:999px;filter:blur(2px);opacity:.35}
+    .login:before{width:340px;height:340px;background:var(--gold);top:-130px;right:-110px}
+    .login:after{width:420px;height:420px;background:#fff;bottom:-210px;left:-160px}
+    .login-card{
+      width:min(470px,100%);background:rgba(255,255,255,.94);border-radius:34px;padding:42px;
+      box-shadow:0 35px 90px rgba(0,0,0,.22);text-align:center;border:1px solid rgba(255,255,255,.75);
+      position:relative;z-index:1;backdrop-filter:blur(16px);
+    }
+    .logo{width:96px;height:96px;margin:0 auto 22px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff;font-size:40px;box-shadow:0 18px 35px rgba(15,81,63,.28);border:3px solid rgba(201,162,39,.45)}
+    .login-card h1{margin:0 0 8px;color:var(--primary);font-size:30px;font-weight:900}.login-card p{margin:0 0 30px;color:var(--muted);font-weight:800}
+
+    .field{text-align:right;margin-bottom:18px}.field label,.form label{display:block;font-size:13px;font-weight:900;margin-bottom:8px;color:var(--primary)}
+    .field input,.field select,.form input,.form select{
+      width:100%;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;background:#fbfdfc;outline:0;font-weight:800;font-size:13.5px;color:var(--text);transition:var(--transition);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+    }
+    .field input:focus,.form input:focus,.form select:focus{border-color:var(--primary3);box-shadow:0 0 0 4px rgba(26,163,122,.14);background:#fff}
+
+    .btn{border:0;border-radius:15px;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:900;cursor:pointer;transition:var(--transition);white-space:nowrap;font-size:13.5px;box-shadow:0 8px 18px rgba(16,35,29,.08)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(16,35,29,.14);filter:saturate(1.08)}.btn:active{transform:translateY(0)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;filter:grayscale(.4)}
+    .primary{background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff}.blue{background:linear-gradient(135deg,#1d4ed8,#38bdf8);color:#fff}.red{background:linear-gradient(135deg,#b91c1c,#fb7185);color:#fff}.amber{background:linear-gradient(135deg,#b7791f,var(--gold2));color:#fff}.gray{background:#e7eeeb;color:#10231d}.purple{background:linear-gradient(135deg,#6d28d9,#a78bfa);color:#fff}
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+    .app{display:grid;grid-template-columns:310px 1fr;min-height:100vh}
+    .side{height:100vh;position:sticky;top:0;background:
+      radial-gradient(circle at 30% 0,rgba(241,210,122,.18),transparent 32%),
+      linear-gradient(180deg,#062d22 0%,#0b4636 45%,#051a14 100%);
+      padding:22px 16px;color:#fff;display:flex;flex-direction:column;gap:16px;
+      box-shadow:-12px 0 40px rgba(7,31,24,.18);border-left:1px solid rgba(255,255,255,.10)}
+    .brand{display:flex;gap:13px;align-items:center;padding:15px 12px 18px;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+    .brand:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(241,210,122,.14),transparent 58%);pointer-events:none}
+    .brand i{width:56px;height:56px;border-radius:19px;background:linear-gradient(135deg,rgba(241,210,122,.22),rgba(255,255,255,.08));display:grid;place-items:center;color:var(--gold2);font-size:24px;border:1px solid rgba(241,210,122,.26);box-shadow:0 12px 25px rgba(0,0,0,.12)}
+    .brand h2{font-size:18px;margin:0;font-weight:900;position:relative}.brand span{font-size:11px;opacity:.80;font-weight:800;position:relative}
+    .nav{display:flex;flex-direction:column;gap:11px;flex:1;overflow-y:auto;padding:2px 2px 4px 4px}.nav::-webkit-scrollbar{width:6px}.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px}
+    .nav-group{border:1px solid rgba(255,255,255,.08);border-radius:20px;background:rgba(255,255,255,.045);padding:10px 9px 9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+    .nav-group-title{display:flex;align-items:center;gap:8px;color:#f6e7a9;font-size:11px;font-weight:900;letter-spacing:.4px;margin:0 4px 8px;opacity:.95}
+    .nav-group-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(246,231,169,.35),transparent)}
+    .nav button{background:transparent;color:rgba(255,255,255,.80);border:1px solid transparent;border-radius:15px;padding:12px 12px;text-align:right;font-weight:900;display:flex;gap:11px;align-items:center;cursor:pointer;width:100%;transition:var(--transition);margin-top:4px;position:relative}
+    .nav button:hover{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(241,210,122,.18);transform:translateX(-2px)}
+    .nav button.active{background:linear-gradient(90deg,rgba(201,162,39,.28),rgba(255,255,255,.10));color:#fff;border-color:rgba(241,210,122,.30);box-shadow:0 10px 22px rgba(0,0,0,.12),inset -4px 0 0 var(--gold)}
+    .nav button.active:after{content:"";position:absolute;left:10px;width:7px;height:7px;border-radius:50%;background:#f6d365;box-shadow:0 0 0 4px rgba(246,211,101,.13)}
+    .nav i{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-size:15px;text-align:center;background:rgba(241,210,122,.10);border:1px solid rgba(241,210,122,.12)}
+    .side-actions{display:grid;grid-template-columns:1fr;gap:9px;border-top:1px solid rgba(255,255,255,.10);padding-top:12px}
+    .side-actions .btn{width:100%;justify-content:center;border-radius:16px}
+
+    .main{padding:34px;overflow:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px;background:rgba(255,255,255,.66);border:1px solid rgba(217,227,223,.75);border-radius:26px;padding:22px 26px;box-shadow:var(--shadow2);backdrop-filter:blur(12px)}
+    .top h1{margin:0;color:var(--primary);font-size:31px;font-weight:900}.top p{margin:6px 0 0;color:var(--muted);font-weight:800}
+    .welcome-user{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:linear-gradient(135deg,var(--primary),var(--primary3));
+      color:#fff;
+      padding:13px 18px;
+      border-radius:18px;
+      font-weight:900;
+      font-size:15px;
+      box-shadow:0 14px 28px rgba(15,81,63,.16);
+      border:1px solid rgba(241,210,122,.25);
+      white-space:nowrap;
+    }
+    .welcome-user i{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.15);
+      color:var(--gold2);
+    }
+    @media(max-width:650px){.top{flex-direction:column}.welcome-user{width:100%;justify-content:center}}
+    .card{background:var(--card);border:1px solid rgba(217,227,223,.82);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-bottom:24px;backdrop-filter:blur(10px)}
+    .card-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:21px;border-bottom:1px dashed var(--line);padding-bottom:15px}.card-title h2{margin:0;color:var(--primary);font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px}.card-title h2:before{content:"";width:8px;height:28px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--primary3))}
+
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:18px;margin-bottom:24px}.stat{background:linear-gradient(135deg,#fff,#f7fbf9);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow2);transition:var(--transition);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;inset:auto -20px -35px auto;width:95px;height:95px;border-radius:50%;background:rgba(201,162,39,.13)}.stat:hover{transform:translateY(-4px);border-color:rgba(201,162,39,.55)}.stat b{font-size:34px;font-weight:900;color:var(--ink)}.stat span{display:block;color:var(--muted);font-weight:900;font-size:13px;margin-top:2px}.stat i{width:58px;height:58px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,var(--soft),#fff7df);color:var(--primary);font-size:24px;border:1px solid rgba(201,162,39,.22);position:relative;z-index:1}
+
+    .form{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;background:linear-gradient(135deg,#fbfdfc,#f4f8f6);padding:20px;border-radius:18px;border:1px dashed #cbd8d3}.form-3{grid-template-columns:repeat(3,1fr)}
+    #employeeForm div:nth-child(4n+1) input,#employeeForm div:nth-child(4n+1) select{border-color:rgba(37,99,235,.30)}#employeeForm div:nth-child(4n+2) input,#employeeForm div:nth-child(4n+2) select{border-color:rgba(15,81,63,.32)}#employeeForm div:nth-child(4n+3) input,#employeeForm div:nth-child(4n+3) select{border-color:rgba(201,162,39,.42)}#leaderForm div:nth-child(3n+1) input,#leaderForm div:nth-child(3n+1) select{border-color:rgba(15,81,63,.32)}#leaderForm div:nth-child(3n+2) input,#leaderForm div:nth-child(3n+2) select{border-color:rgba(37,99,235,.30)}.form-3 div input,.form-3 div select{border-color:rgba(124,58,237,.25)}
+    .filters{background:#f7faf9;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px}.search{min-width:280px;border:1px solid var(--line);border-radius:16px;padding:0 14px;display:flex;align-items:center;gap:10px;background:#fbfdfc;transition:var(--transition)}.search:focus-within{border-color:var(--primary3);background:#fff;box-shadow:0 0 0 4px rgba(26,163,122,.10)}.search input{border:0;background:transparent;outline:0;padding:12px 0;width:100%;font-weight:800;font-size:13px}
+
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 18px rgba(16,35,29,.04);background:#fff}table{width:100%;border-collapse:collapse}th{background:linear-gradient(180deg,#f9fbfa,#edf5f1);color:var(--primary);font-size:13.5px;font-weight:900;padding:15px;border-bottom:2px solid var(--line);white-space:nowrap}td{padding:14px 15px;border-bottom:1px solid #edf2f0;text-align:center;font-size:13.5px;font-weight:800;white-space:nowrap;color:var(--text)}tr:hover td{background:#f4faf7;color:var(--primary)}.row-actions{display:flex;gap:6px;justify-content:center}.row-actions .btn{padding:8px 12px;border-radius:11px}
+    .pill{display:inline-block;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:900;letter-spacing:.2px}.ok{background:#dcfce7;color:#15803d}.warn{background:#fff2cc;color:#9a6500}.bad{background:#fee2e2;color:#b91c1c}.neutral{background:#e9f0ed;color:#475569}.empty{text-align:center;color:var(--muted);padding:50px!important;font-weight:800}.toast{position:fixed;bottom:24px;left:24px;background:#10231d;color:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 20px 50px rgba(0,0,0,.22);z-index:9999;font-weight:900;display:flex;align-items:center;gap:8px;border:1px solid rgba(241,210,122,.30)}.countdown-timer{font-family:monospace;font-size:12.5px;background:#10231d;color:#f1d27a;padding:5px 10px;border-radius:9px;font-weight:bold;direction:ltr;display:inline-block;box-shadow:0 4px 8px rgba(0,0,0,.1)}
+    .supervisor-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:20px}.sup-stat-card{background:linear-gradient(135deg,#fff,#f7faf9);border:1px solid var(--line);border-radius:16px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow2)}.sup-stat-card .name-info{display:flex;flex-direction:column;gap:2px}.sup-stat-card .name-info b{color:var(--primary);font-size:13.5px}.sup-stat-card .name-info span{color:var(--muted);font-size:11.5px;font-weight:bold}.sup-stat-card .count-badge{background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff;border-radius:12px;padding:6px 12px;font-weight:900;font-size:15px;box-shadow:0 4px 8px rgba(15,81,63,.22)}
+    .column-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;display:flex!important;align-items:center;gap:8px;color:var(--text)!important}.column-card input{width:auto!important}.column-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.small-note{color:var(--muted);font-weight:800;font-size:12px}
+
+
+    /* تصميم صفحة التقارير والطباعة المطور */
+    .reports-hero{background:linear-gradient(135deg,#073226,#0f513f 62%,#c9a227);color:#fff;border-radius:28px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px;box-shadow:0 22px 55px rgba(7,50,38,.18);position:relative;overflow:hidden}
+    .reports-hero:after{content:"";position:absolute;left:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+    .report-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.20);padding:7px 12px;border-radius:999px;font-weight:900;font-size:12px}.reports-hero h2{margin:14px 0 6px;font-size:30px;font-weight:900}.reports-hero p{margin:0;color:rgba(255,255,255,.82);font-weight:800}.report-hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.reports-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}.report-controls-card,.report-columns-card,.preview-card{background:rgba(255,255,255,.94);border:1px solid rgba(217,227,223,.9);border-radius:24px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(12px);margin-bottom:22px}.panel-title,.preview-title{display:flex;gap:12px;align-items:center;margin-bottom:16px}.panel-title>i,.preview-title>i{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--soft),#fff7df);color:var(--primary);border:1px solid rgba(201,162,39,.22);font-size:18px}.panel-title b,.preview-title b{display:block;color:var(--primary);font-size:17px;font-weight:900}.panel-title span,.preview-title span{display:block;color:var(--muted);font-size:12px;font-weight:800;margin-top:2px}.report-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.report-pick{position:relative;cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#fff,#f7fbf9);border-radius:18px;padding:16px 12px;display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);transition:var(--transition);box-shadow:0 8px 18px rgba(16,35,29,.04)}.report-pick input{position:absolute;opacity:0;pointer-events:none}.report-pick i{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--primary)}.report-pick:has(input:checked){border-color:var(--gold);background:linear-gradient(135deg,#fff9e6,#eefaf5);box-shadow:0 14px 26px rgba(201,162,39,.16);transform:translateY(-2px)}.report-pick:has(input:checked) i{background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff}.report-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:linear-gradient(135deg,#fbfdfc,#f4f8f6);border:1px dashed #cbd8d3;border-radius:18px;padding:16px}.report-form-grid .wide{grid-column:1/-1}.report-form-grid label{display:block;font-size:13px;font-weight:900;margin-bottom:8px;color:var(--primary)}.report-form-grid input,.report-form-grid select{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;background:#fff;outline:0;font-weight:800;color:var(--text)}.new-head{align-items:flex-start;margin-bottom:12px}.selected-count{display:inline-flex;align-items:center;justify-content:center;background:#fff7df;color:#7a5a00;border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:8px 12px;font-weight:900;font-size:12px;white-space:nowrap}.columns-actions.modern{margin:0 0 14px;display:flex;gap:10px;flex-wrap:wrap}.columns-grid.modern-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:310px;overflow:auto;padding-left:4px}.columns-grid.modern-grid::-webkit-scrollbar{width:7px}.columns-grid.modern-grid::-webkit-scrollbar-thumb{background:#cbd8d3;border-radius:99px}.col-card{display:flex!important;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fbfdfc;font-weight:900;color:var(--text)!important;cursor:pointer;transition:var(--transition);margin:0!important}.col-card input{position:absolute;opacity:0;pointer-events:none}.col-card .check{width:24px;height:24px;border-radius:8px;border:1.5px solid #cbd8d3;display:grid;place-items:center;color:transparent;background:#fff;transition:var(--transition);font-size:12px}.col-card:has(input:checked){border-color:var(--primary3);background:linear-gradient(135deg,#effaf5,#fff)}.col-card:has(input:checked) .check{background:linear-gradient(135deg,var(--primary),var(--primary3));border-color:transparent;color:#fff}.preview-card{padding:22px}.preview-title{justify-content:flex-start;border-bottom:1px dashed var(--line);padding-bottom:14px}.preview-card .print-area{margin-top:16px}
+    @media(max-width:1150px){.reports-layout{grid-template-columns:1fr}.reports-hero{flex-direction:column;align-items:flex-start}.report-type-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.report-type-grid,.report-form-grid,.columns-grid.modern-grid{grid-template-columns:1fr}.report-hero-actions .btn{width:100%}}
+
+
+    /* إحصائيات الأقسام - تصميم رسمي مميز */
+    .section-stats{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(170px,1fr));
+      gap:14px;
+      margin:0 0 22px;
+    }
+    .mini-stat{
+      position:relative;
+      overflow:hidden;
+      min-height:104px;
+      border-radius:24px;
+      padding:18px 18px 16px;
+      background:linear-gradient(145deg,#ffffff 0%,#f7fbf9 100%);
+      border:1px solid rgba(203,213,225,.9);
+      box-shadow:0 14px 32px rgba(15,81,63,.07);
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      transition:var(--transition);
+    }
+    .mini-stat:before{
+      content:"";
+      position:absolute;
+      top:0;
+      right:0;
+      left:0;
+      height:5px;
+      background:var(--mini-color,#0f513f);
+    }
+    .mini-stat:after{
+      content:"";
+      position:absolute;
+      left:-36px;
+      bottom:-48px;
+      width:125px;
+      height:125px;
+      border-radius:999px;
+      background:color-mix(in srgb,var(--mini-color,#0f513f) 10%, white);
+    }
+    .mini-stat:hover{
+      transform:translateY(-3px);
+      border-color:color-mix(in srgb,var(--mini-color,#0f513f) 35%, white);
+      box-shadow:0 20px 44px rgba(15,81,63,.11);
+    }
+    .mini-stat .meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+    .mini-stat .meta b{
+      display:block;
+      font-size:38px;
+      line-height:1;
+      font-weight:900;
+      color:#071f18;
+      letter-spacing:-.6px;
+    }
+    .mini-stat .meta span{
+      display:inline-flex;
+      align-items:center;
+      min-height:28px;
+      border-radius:999px;
+      padding:6px 11px;
+      background:color-mix(in srgb,var(--mini-color,#0f513f) 10%, white);
+      color:var(--mini-color,#0f513f);
+      font-size:12px;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .mini-stat i{
+      position:absolute;
+      z-index:1;
+      top:16px;
+      left:16px;
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      font-size:22px;
+      background:color-mix(in srgb,var(--mini-color,#0f513f) 11%, white);
+      color:var(--mini-color,#0f513f);
+      border:1px solid color-mix(in srgb,var(--mini-color,#0f513f) 24%, white);
+      box-shadow:0 10px 22px rgba(16,35,29,.06);
+    }
+    .mini-stat.blue{--mini-color:#2563eb}
+    .mini-stat.amber{--mini-color:#c98510}
+    .mini-stat.purple{--mini-color:#7c3aed}
+    .mini-stat.green{--mini-color:#0f513f}
+    .mini-stat.red{--mini-color:#dc2626}
+
+    /* التحكم بالإحصائيات */
+    .stats-control-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+    .stat-field-card{display:flex!important;align-items:center;gap:10px;border:1px solid var(--line);border-radius:18px;padding:14px 15px;background:linear-gradient(135deg,#fff,#f7fbf9);font-weight:900;cursor:pointer;transition:var(--transition)}
+    .stat-field-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 22px rgba(15,81,63,.08)}
+    .stat-field-card input{width:18px;height:18px;accent-color:var(--primary)}
+    .stat-control-note{background:#fff7df;border:1px solid rgba(201,162,39,.35);color:#6b4f00;border-radius:16px;padding:14px 16px;font-weight:900;margin-top:14px}
+
+    @media(max-width:1200px){.section-stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.section-stats{grid-template-columns:1fr}.mini-stat .meta b{font-size:34px}}
+
+    .print-area{background:linear-gradient(135deg,#dce5e1,#cbd5e1);border-radius:22px;padding:24px;overflow:auto}.print-page{width:297mm;min-height:210mm;background:#fff;margin:auto;padding:40px;color:#000;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;flex-direction:column}.print-head,.print-header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px double #0f513f;padding-bottom:20px;margin-bottom:24px}.print-head .center,.print-ministry{text-align:center;font-weight:900;font-size:15px;line-height:1.6}.print-title{text-align:center;color:#0f513f;font-size:24px;font-weight:900;margin:16px 0;letter-spacing:.5px}.print-meta{display:flex;justify-content:space-between;background:#f1f5f9;border-radius:12px;padding:12px 18px;font-weight:900;margin-bottom:16px;font-size:13px}.print-table th{background:#0f513f!important;color:#fff!important;border:1px solid #000!important;padding:12px 10px;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;font-size:12.5px}.print-table td{border:1px solid #000!important;white-space:normal;color:#000;padding:10px;font-size:12px;font-weight:700}.sign{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;padding-top:40px;text-align:center;font-weight:900;font-size:14px}.signature{font-family:Georgia,cursive;color:#1d4ed8;font-style:italic;font-size:16px;transform:rotate(-2deg);margin:8px 0;min-height:24px;font-weight:bold}.sig-img-wrap{max-width:90px;max-height:40px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:4px 0}.sig-img-wrap img{max-width:100%;max-height:100%;object-fit:contain}
+
+
+    /* لوحة التحكم المطورة */
+    .dashboard-hero{background:linear-gradient(135deg,#062d22 0%,#0f513f 58%,#c9a227 135%);border-radius:32px;padding:30px;margin-bottom:24px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 26px 60px rgba(7,50,38,.22);position:relative;overflow:hidden}
+    .dashboard-hero:before{content:"";position:absolute;inset:-80px auto auto -80px;width:260px;height:260px;border-radius:50%;background:rgba(241,210,122,.18);filter:blur(2px)}
+    .dashboard-hero:after{content:"";position:absolute;right:42%;bottom:-90px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+    .hero-content{position:relative;z-index:1}.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(241,210,122,.28);padding:8px 14px;border-radius:999px;font-weight:900;font-size:12px;margin-bottom:13px}.hero-badge i{color:#f1d27a}.dashboard-hero h2{margin:0 0 9px;font-size:30px;font-weight:900;letter-spacing:-.3px}.dashboard-hero p{margin:0;color:rgba(255,255,255,.82);font-weight:800;max-width:690px;line-height:1.9}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.hero-medal{position:relative;z-index:1;width:155px;height:155px;border-radius:36px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}.hero-medal i{font-size:54px;color:#f1d27a}.hero-medal span{font-weight:900;margin-top:-24px;color:#fff}
+    .dashboard-stats{grid-template-columns:repeat(7,minmax(145px,1fr));gap:20px}.dashboard-stats .stat{min-height:150px;align-items:flex-end;padding:24px 20px 20px;border:1.5px solid rgba(15,81,63,.12);background:linear-gradient(145deg,#ffffff 0%,#f6fbf9 100%)}.dashboard-stats .stat:before{content:"";position:absolute;top:0;right:0;left:0;height:7px;background:var(--stat-color,#0f513f)}.dashboard-stats .stat small{display:inline-flex;align-items:center;gap:5px;color:#fff;background:var(--stat-color,#0f513f);border-radius:999px;padding:6px 12px;font-weight:900;font-size:12px;margin-bottom:8px;box-shadow:0 8px 18px rgba(15,81,63,.16)}.dashboard-stats .stat b{display:block;font-size:48px;line-height:1;font-weight:900;color:#071f18;letter-spacing:-1px;text-shadow:0 1px 0 rgba(255,255,255,.9)}.dashboard-stats .stat span{font-size:15px;color:#1f352e;font-weight:900;margin-top:8px}.dashboard-stats .stat i{position:absolute;top:22px;left:20px;width:64px;height:64px;font-size:27px;background:color-mix(in srgb,var(--stat-color,#0f513f) 12%, white);color:var(--stat-color,#0f513f);border:1px solid color-mix(in srgb,var(--stat-color,#0f513f) 24%, white)}.stat-green{--stat-color:#0f513f}.stat-blue{--stat-color:#2563eb}.stat-gold{--stat-color:#c9a227}.stat-purple{--stat-color:#7c3aed}.stat-award{--stat-color:#d97706}.stat-assets{--stat-color:#0891b2}.stat-red{--stat-color:#dc2626}
+    .dashboard-layout{display:grid;grid-template-columns:1.7fr .9fr;gap:24px;align-items:start}.dashboard-card{height:100%}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quick-tile{border:1px solid var(--line);background:linear-gradient(135deg,#fff,#f7faf9);border-radius:20px;padding:18px;text-align:right;cursor:pointer;transition:var(--transition);box-shadow:var(--shadow2);font-family:inherit;color:var(--text)}.quick-tile:hover{transform:translateY(-4px);border-color:rgba(201,162,39,.60);box-shadow:0 18px 38px rgba(7,50,38,.10)}.quick-tile i{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#e7f6f0,#fff7df);color:var(--primary);font-size:22px;margin-bottom:12px;border:1px solid rgba(201,162,39,.24)}.quick-tile b{display:block;color:var(--primary);font-size:15px;font-weight:900;margin-bottom:4px}.quick-tile span{color:var(--muted);font-weight:800;font-size:12px}.status-list{display:grid;gap:12px}.status-list div{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;background:#f8fbfa;border:1px solid var(--line);border-radius:18px;padding:13px}.status-list i{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:#eef7f3;color:var(--primary);font-size:18px}.status-list span{font-weight:900;color:var(--text);font-size:13px}.status-list b{background:#dcfce7;color:#15803d;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:900;white-space:nowrap}
+    @media(max-width:1250px){.dashboard-stats{grid-template-columns:repeat(3,1fr)}.dashboard-layout{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.dashboard-hero{align-items:flex-start;flex-direction:column}.hero-medal{width:100%;height:110px}.dashboard-stats,.quick-grid{grid-template-columns:1fr}.dashboard-hero h2{font-size:24px}}
+    @media(max-width:1100px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.form,.form-3{grid-template-columns:repeat(2,1fr)}.main{padding:22px}}
+    @media(max-width:650px){.nav,.stats,.form,.form-3{grid-template-columns:1fr}.top{align-items:flex-start}.search{min-width:100%;width:100%}.card{padding:18px}.actions .btn{width:100%}}
+    @media print{body{background:#fff}.side,.top,.card:not(:has(.print-area)),.btn,.actions,.filters{display:none!important}.app{display:block}.main{padding:0}.print-area{padding:0;background:#fff}.print-page{box-shadow:none;width:auto;min-height:auto;margin:0;border-radius:0}.print-table th{background:#0f513f!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+
+  </style>
+</head>
+<body>
+<div id="loginPage" class="login">
+  <div class="login-card">
+    <div class="logo"><i class="fa-solid fa-shield-halved"></i></div>
+    <h1>بوابة الأداء الرقمية</h1><p>قسم النشاط الطلابي - تعليم المدينة المنورة</p>
+    <div class="field"><label>اسم المستخدم</label><input id="username" value="admin"></div>
+    <div class="field"><label>كلمة المرور</label><input id="password" type="password" value="123456"></div>
+    <button id="loginBtn" class="btn primary" style="width:100%;padding:14px"><i class="fa-solid fa-right-to-bracket"></i> دخول النظام</button>
+    <div style="margin-top:16px;background:var(--soft);color:var(--primary);padding:10px;border-radius:12px;font-weight:900">المدير: admin / 123456</div>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="side">
+    <div class="brand"><i class="fa-solid fa-graduation-cap"></i><div><h2>قسم النشاط الطلابي</h2><span>بوابة الأداء الرقمية</span></div></div>
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-group-title"><i class="fa-solid fa-house"></i> الرئيسية</div>
+        <button class="active" data-page="dashboard"><i class="fa-solid fa-chart-simple"></i> لوحة التحكم</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title"><i class="fa-solid fa-folder-open"></i> البيانات التشغيلية</div>
+        <button data-page="employees"><i class="fa-solid fa-users-gear"></i> بيانات الموظفين</button>
+        <button data-page="leaders"><i class="fa-solid fa-user-tie"></i> رواد ورائدات النشاط</button>
+        <button data-page="programs" id="navProgramsBtn"><i class="fa-solid fa-calendar-check"></i> البرامج والمشاريع</button>
+        <button data-page="awards"><i class="fa-solid fa-trophy"></i> جوائز القسم</button>
+        <button data-page="assets"><i class="fa-solid fa-boxes-stacked"></i> العهد والأصناف</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title"><i class="fa-solid fa-file-lines"></i> التقارير والمتابعة</div>
+        <button data-page="reports"><i class="fa-solid fa-print"></i> التقارير والطباعة</button>
+        <button data-page="statsControl"><i class="fa-solid fa-chart-column"></i> التحكم بالإحصائيات</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title"><i class="fa-solid fa-sliders"></i> الإدارة والإعدادات</div>
+        <button data-page="permissions"><i class="fa-solid fa-user-shield"></i> الصلاحيات والمستخدمون</button>
+        <button data-page="fieldsManager"><i class="fa-solid fa-list-check"></i> إدارة الحقول</button>
+        <button data-page="backup"><i class="fa-solid fa-database"></i> النسخ الاحتياطي</button>
+        <button data-page="settings"><i class="fa-solid fa-file-signature"></i> التوقيع والاعتماد</button>
+        <button data-page="deleted"><i class="fa-solid fa-trash-can"></i> سلة المحذوفات</button>
+      </div>
+    </nav>
+    <div class="side-actions">
+      <button id="logoutBtn" class="btn red"><i class="fa-solid fa-arrow-right-from-bracket"></i> خروج</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top"><div><h1 id="pageTitle">لوحة التحكم</h1><p id="pageDesc">إحصائيات سريعة وتنظيم بيانات القسم.</p></div><div id="welcomeUser" class="welcome-user hidden"><i class="fa-solid fa-user-check"></i><span>مرحباً</span></div></div>
+    
+    <section id="dashboard" class="page">
+      <div class="dashboard-hero">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> لوحة قيادية تفاعلية</div>
+          <h2>بوابة الأداء الرقمية لقسم النشاط الطلابي</h2>
+          <p>نظرة شاملة على بيانات القسم، الجوائز، العهد، البرامج، والصلاحيات من مكان واحد.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-page="reports"><i class="fa-solid fa-file-lines"></i> إصدار تقرير</button>
+            <button class="btn amber" data-page="backup"><i class="fa-solid fa-database"></i> نسخة احتياطية</button>
+            <button class="btn purple" data-page="permissions"><i class="fa-solid fa-user-shield"></i> إدارة الصلاحيات</button>
+          </div>
+        </div>
+        <div class="hero-medal">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>نظام رسمي</span>
+        </div>
+      </div>
+
+      <div class="stats dashboard-stats">
+        <div class="stat stat-green"><div><small>الإجمالي</small><b id="empCount">0</b><span>الموظفون</span></div><i class="fa-solid fa-users"></i></div>
+        <div class="stat stat-blue"><div><small>الإجمالي</small><b id="leaderCount">0</b><span>رواد النشاط</span></div><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="stat stat-gold"><div><small>الإجمالي</small><b id="schoolCount">0</b><span>المدارس</span></div><i class="fa-solid fa-school"></i></div>
+        <div class="stat stat-purple"><div><small>الإجمالي</small><b id="programCount">0</b><span>البرامج</span></div><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="stat stat-award"><div><small>الإجمالي</small><b id="awardCount">0</b><span>الجوائز</span></div><i class="fa-solid fa-trophy"></i></div>
+        <div class="stat stat-assets"><div><small>الإجمالي</small><b id="assetCount">0</b><span>العهد</span></div><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div class="stat stat-red"><div><small>أرشيف</small><b id="deletedCount">0</b><span>المحذوفات</span></div><i class="fa-solid fa-trash"></i></div>
+      </div>
+
+      <div class="dashboard-layout">
+        <div class="card dashboard-card quick-card">
+          <div class="card-title"><h2><i class="fa-solid fa-bolt"></i> إجراءات سريعة</h2><span class="small-note">وصول مباشر لأهم العمليات</span></div>
+          <div class="quick-grid">
+            <button class="quick-tile" data-page="employees"><i class="fa-solid fa-user-plus"></i><b>إضافة موظف</b><span>بيانات الموظفين</span></button>
+            <button class="quick-tile" data-page="leaders"><i class="fa-solid fa-user-tie"></i><b>إضافة رائد نشاط</b><span>رواد ورائدات النشاط</span></button>
+            <button class="quick-tile" data-page="programs"><i class="fa-solid fa-calendar-plus"></i><b>إضافة برنامج</b><span>البرامج والمشاريع</span></button>
+            <button class="quick-tile" data-page="awards"><i class="fa-solid fa-award"></i><b>توثيق جائزة</b><span>جوائز القسم</span></button>
+            <button class="quick-tile" data-page="assets"><i class="fa-solid fa-box-open"></i><b>إضافة عهدة</b><span>العهد والأصناف</span></button>
+            <button class="quick-tile" data-page="reports"><i class="fa-solid fa-print"></i><b>طباعة تقرير</b><span>التقارير والطباعة</span></button>
+            <button class="quick-tile" data-page="fieldsManager"><i class="fa-solid fa-list-check"></i><b>تعديل الحقول</b><span>كل الأقسام</span></button>
+          </div>
+        </div>
+
+        <div class="card dashboard-card status-card">
+          <div class="card-title"><h2><i class="fa-solid fa-gauge-high"></i> مؤشرات النظام</h2></div>
+          <div class="status-list">
+            <div><i class="fa-solid fa-link"></i><span>ربط المشرفين</span><b>مفعّل</b></div>
+            <div><i class="fa-solid fa-file-excel"></i><span>استيراد وتصدير Excel</span><b>جاهز</b></div>
+            <div><i class="fa-solid fa-lock"></i><span>الصلاحيات</span><b>حسب المستخدم</b></div>
+            <div><i class="fa-solid fa-database"></i><span>النسخ الاحتياطي</span><b>متاح</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="employees" class="page hidden"><div id="employeesStats" class="section-stats"></div><div class="card"><div class="card-title"><h2>بيانات موظفي النشاط</h2><div class="search"><i class="fa-solid fa-search"></i><input id="empSearch" placeholder="بحث بالاسم أو الهوية"></div></div><div class="filters form"><div><label>الجنس</label><select id="empGenderFilter"><option value="">الكل</option><option>بنين</option><option>بنات</option><option>ذكر</option><option>أنثى</option></select></div><div><label>الكادر</label><select id="empCadreFilter"><option value="">الكل</option><option>مشرف</option><option>مشرفة</option><option>إداري</option><option>إدارية</option></select></div><div><label>الحالة</label><select id="empStatusFilter"><option value="">الكل</option><option>على رأس العمل</option><option>مكلف</option><option>منقول</option><option>متقاعد</option></select></div><div><label>&nbsp;</label><button class="btn gray" id="resetEmpFiltersBtn" style="width:100%">مسح الفلاتر</button></div></div><div id="employeeForm" class="form"></div><div class="actions"><button id="saveEmployeeBtn" class="btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><button id="clearEmployeeBtn" class="btn gray"><i class="fa-solid fa-file-circle-plus"></i> جديد</button><button id="templateEmployeeBtn" class="btn amber"><i class="fa-solid fa-file-excel"></i> تحميل نموذج Excel</button><label class="btn blue"><i class="fa-solid fa-file-import"></i> استيراد Excel<input id="importEmployeeInput" type="file" accept=".xlsx,.xls" hidden></label><button id="deleteAllEmployeeBtn" class="btn red"><i class="fa-solid fa-trash-can"></i> حذف الكل</button></div></div><div class="card"><div class="table-wrap"><table id="employeesTable"></table></div></div><div class="card"><div class="card-title"><h2>تقرير التقاعد السني</h2></div><div class="table-wrap"><table id="retirementTable"></table></div></div></section>
+    <section id="leaders" class="page hidden"><div id="leadersStats" class="section-stats"></div><div class="card"><div class="card-title"><h2>بيانات رواد ورائدات النشاط</h2><div class="search"><i class="fa-solid fa-search"></i><input id="leaderSearch" placeholder="بحث بالاسم أو المدرسة"></div></div><div class="filters form"><div><label>الجنس</label><select id="leaderGenderFilter"><option value="">الكل</option><option>بنين</option><option>بنات</option><option>ذكر</option><option>أنثى</option></select></div><div><label>القطاع</label><input id="leaderSectorFilter" placeholder="القطاع"></div><div><label>المدرسة</label><input id="leaderSchoolFilter" placeholder="المدرسة"></div><div><label>&nbsp;</label><button class="btn gray" id="resetLeaderFiltersBtn" style="width:100%">مسح الفلاتر</button></div></div><div id="leaderForm" class="form"></div><div class="actions"><button id="saveLeaderBtn" class="btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ</button><button id="clearLeaderBtn" class="btn gray"><i class="fa-solid fa-file-circle-plus"></i> جديد</button><button id="templateLeaderBtn" class="btn amber"><i class="fa-solid fa-file-excel"></i> تحميل نموذج Excel</button><label class="btn blue"><i class="fa-solid fa-file-import"></i> استيراد Excel<input id="importLeaderInput" type="file" accept=".xlsx,.xls" hidden></label><button id="deleteAllLeaderBtn" class="btn red"><i class="fa-solid fa-trash-can"></i> حذف الكل</button></div></div><div class="card"><div class="table-wrap"><table id="leadersTable"></table></div></div></section>
+    
+    <section id="programs" class="page hidden">
+      <div id="programsStats" class="section-stats"></div>
+      <div class="card">
+        <div class="card-title"><h2><i class="fa-solid fa-chart-line"></i> بيان توزيع البرامج على مشرفي ومشرفات القسم</h2></div>
+        <div id="supervisorStatsContainer" class="supervisor-stats-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2>برامج ومشاريع القسم</h2><div class="search"><i class="fa-solid fa-search"></i><input id="programSearch" placeholder="بحث في البرامج"></div></div>
+        <div class="form form-3">
+          <div><label>اسم البرنامج</label><input id="progName"></div>
+          <div><label>العام الدراسي</label><select id="progYear"><option>1447 هـ</option><option>1448 هـ</option><option>1449 هـ</option></select></div>
+          <div><label>المشرف الأساسي</label><select id="progMainSup"></select></div>
+          <div><label>المشرف المساند</label><select id="progSubSup"></select></div>
+          <div><label>تاريخ البداية</label><input id="progStart" type="datetime-local"></div>
+          <div><label>تاريخ النهاية</label><input id="progEnd" type="datetime-local"></div>
+        </div>
+        <div id="programExtraForm" class="form form-3" style="margin-top:14px"></div>
+        <div class="actions">
+          <button id="saveProgramBtn" class="btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ البرنامج</button>
+          <button id="clearProgramBtn" class="btn gray"><i class="fa-solid fa-file-circle-plus"></i> جديد</button>
+          <button id="deleteAllProgramBtn" class="btn red"><i class="fa-solid fa-trash-can"></i> حذف كل البرامج</button>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap"><table id="programsTable"></table></div></div>
+    </section>
+    
+    <section id="awards" class="page hidden">
+      <div id="awardsStats" class="section-stats"></div>
+      <div class="card">
+        <div class="card-title"><h2><i class="fa-solid fa-trophy"></i> الجوائز التي حصل عليها القسم</h2><div class="search"><i class="fa-solid fa-search"></i><input id="awardSearch" placeholder="بحث باسم الجائزة أو المدرسة أو الطالب"></div></div>
+        <div class="filters form">
+          <div><label>نوع الجائزة</label><select id="awardTypeFilter"><option value="">الكل</option><option>محلية</option><option>دولية</option></select></div>
+          <div><label>العام</label><input id="awardYearFilter" placeholder="مثال: 1447 هـ"></div>
+          <div><label>المشرف</label><select id="awardSupervisorFilter"></select></div>
+          <div><label>&nbsp;</label><button class="btn gray" id="resetAwardFiltersBtn" style="width:100%"><i class="fa-solid fa-filter-circle-xmark"></i> مسح الفلاتر</button></div>
+        </div>
+        <div id="awardForm" class="form"></div>
+        <div class="actions">
+          <button id="saveAwardBtn" class="btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ الجائزة</button>
+          <button id="clearAwardBtn" class="btn gray"><i class="fa-solid fa-file-circle-plus"></i> جديد</button>
+          <button id="templateAwardBtn" class="btn amber"><i class="fa-solid fa-file-excel"></i> تحميل نموذج Excel</button>
+          <label class="btn blue"><i class="fa-solid fa-file-import"></i> استيراد Excel<input id="importAwardInput" type="file" accept=".xlsx,.xls" hidden></label>
+          <button id="deleteAllAwardBtn" class="btn red"><i class="fa-solid fa-trash-can"></i> حذف كل الجوائز</button>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap"><table id="awardsTable"></table></div></div>
+    </section>
+    
+
+    <section id="assets" class="page hidden">
+      <div id="assetsStats" class="section-stats"></div>
+      <div class="card">
+        <div class="card-title"><h2><i class="fa-solid fa-boxes-stacked"></i> قسم العُهد والأصناف</h2><div class="search"><i class="fa-solid fa-search"></i><input id="assetSearch" placeholder="بحث باسم الصنف أو رقم الصنف أو الحالة"></div></div>
+        <div class="filters form">
+          <div><label>حالة الصنف</label><input id="assetStatusFilter" placeholder="مثال: جديد / مستخدم / تالف"></div>
+          <div><label>&nbsp;</label><button class="btn gray" id="resetAssetFiltersBtn" style="width:100%"><i class="fa-solid fa-rotate-right"></i> مسح الفلاتر</button></div>
+        </div>
+        <div id="assetForm" class="form"></div>
+        <div class="actions">
+          <button id="saveAssetBtn" class="btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ العهدة</button>
+          <button id="clearAssetBtn" class="btn gray"><i class="fa-solid fa-plus"></i> جديد</button>
+          <button id="templateAssetBtn" class="btn amber"><i class="fa-solid fa-file-arrow-down"></i> تحميل نموذج Excel</button>
+          <label class="btn blue"><i class="fa-solid fa-file-import"></i> استيراد Excel<input id="importAssetInput" type="file" accept=".xlsx,.xls" hidden></label>
+          <button id="deleteAllAssetBtn" class="btn red"><i class="fa-solid fa-trash-can"></i> حذف كل العهد</button>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap"><table id="assetsTable"></table></div></div>
+    </section>
+    
+
+    <section id="backup" class="page hidden">
+      <div class="card">
+        <div class="card-title">
+          <h2><i class="fa-solid fa-database"></i> النسخ الاحتياطي والاستعادة</h2>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(4,minmax(150px,1fr));margin-bottom:20px">
+          <div class="stat"><div><b id="backupEmpCount">0</b><span>الموظفون</span></div><i class="fa-solid fa-users"></i></div>
+          <div class="stat"><div><b id="backupLeaderCount">0</b><span>الرواد</span></div><i class="fa-solid fa-user-tie"></i></div>
+          <div class="stat"><div><b id="backupAwardCount">0</b><span>الجوائز</span></div><i class="fa-solid fa-trophy"></i></div>
+          <div class="stat"><div><b id="backupAssetCount">0</b><span>العهد</span></div><i class="fa-solid fa-boxes-stacked"></i></div>
+        </div>
+        <div class="form form-3">
+          <div>
+            <label>تاريخ آخر حفظ محلي</label>
+            <input id="backupLastSave" readonly value="-">
+          </div>
+          <div>
+            <label>حجم البيانات التقريبي</label>
+            <input id="backupSize" readonly value="-">
+          </div>
+          <div>
+            <label>حالة النسخة</label>
+            <input id="backupStatus" readonly value="جاهز">
+          </div>
+        </div>
+        <div class="actions" style="margin-top:18px">
+          <button id="downloadBackupBtn" class="btn primary"><i class="fa-solid fa-download"></i> تحميل نسخة احتياطية JSON</button>
+          <label class="btn blue"><i class="fa-solid fa-upload"></i> استعادة نسخة احتياطية<input id="restoreBackupInput" type="file" accept=".json,application/json" hidden></label>
+          <button id="previewBackupBtn" class="btn amber"><i class="fa-solid fa-eye"></i> تحديث بيانات النسخة</button>
+          <button id="clearAllSystemBtn" class="btn red"><i class="fa-solid fa-triangle-exclamation"></i> تفريغ كل البيانات</button>
+        </div>
+        <div class="filters" style="margin-top:18px;line-height:1.9;font-weight:800;color:var(--muted)">
+          <i class="fa-solid fa-circle-info" style="color:var(--primary)"></i>
+          النسخة الاحتياطية تحفظ جميع الأقسام: الموظفين، الرواد، البرامج، الجوائز، العهد، المحذوفات، وإعدادات التوقيع والاعتماد.
+        </div>
+      </div>
+    </section>
+
+    <section id="permissions" class="page hidden">
+      <div class="card">
+        <div class="card-title">
+          <h2><i class="fa-solid fa-user-shield"></i> إدارة صلاحيات الموظفين</h2>
+          <div class="small-note">أنشئ اسم مستخدم وكلمة مرور، ثم حدد الأقسام المسموح بالدخول إليها.</div>
+        </div>
+        <div class="form form-3">
+          <div><label>الموظف</label><select id="userEmployeeName"></select></div>
+          <div><label>اسم المستخدم</label><input id="userUsername" placeholder="مثال: bandar"></div>
+          <div><label>كلمة المرور</label><input id="userPassword" placeholder="مثال: 123456"></div>
+        </div>
+        <div class="filters" style="margin-top:18px">
+          <b><i class="fa-solid fa-lock-open"></i> الصفحات المسموح بها:</b>
+          <div id="userPermissionsBox" class="columns-grid" style="margin-top:12px"></div>
+        </div>
+        <div class="actions">
+          <button id="saveUserBtn" class="btn primary"><i class="fa-solid fa-floppy-disk"></i> حفظ المستخدم والصلاحيات</button>
+          <button id="clearUserBtn" class="btn gray"><i class="fa-solid fa-plus"></i> مستخدم جديد</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h2><i class="fa-solid fa-users-gear"></i> المستخدمون المسجلون</h2></div>
+        <div class="table-wrap"><table id="usersTable"></table></div>
+      </div>
+    </section>
+
+
+    <section id="fieldsManager" class="page hidden">
+      <div class="card">
+        <div class="card-title">
+          <h2><i class="fa-solid fa-list-check"></i> إدارة حقول النماذج</h2>
+          <div class="small-note">تستطيع إضافة أو حذف الحقول لجميع الأقسام، وستظهر تلقائياً في النماذج والجداول والتقارير ونماذج Excel.</div>
+        </div>
+        <div class="form form-3">
+          <div>
+            <label>القسم المراد تعديل حقوله</label>
+            <select id="fieldSectionSelect">
+              <option value="employees">بيانات الموظفين</option>
+              <option value="leaders">رواد ورائدات النشاط</option>
+              <option value="programs">البرامج والمشاريع</option>
+              <option value="awards">جوائز القسم</option>
+              <option value="assets">العهد والأصناف</option>
+            </select>
+          </div>
+          <div>
+            <label>اسم الحقل الجديد</label>
+            <input id="newFieldName" placeholder="مثال: الإدارة / المرحلة / الملاحظات">
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button id="addFieldBtn" class="btn primary" style="width:100%"><i class="fa-solid fa-plus"></i> إضافة الحقل</button>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:18px">
+          <button id="resetFieldsBtn" class="btn amber"><i class="fa-solid fa-rotate-left"></i> استعادة الحقول الافتراضية</button>
+          <button id="saveFieldsBtn" class="btn blue"><i class="fa-solid fa-floppy-disk"></i> حفظ وتحديث النظام</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <h2><i class="fa-solid fa-table-list"></i> الحقول الحالية</h2>
+          <div class="small-note" id="fieldsCountNote">0 حقل</div>
+        </div>
+        <div id="fieldsListBox" class="columns-grid"></div>
+      </div>
+    </section>
+
+
+    <section id="statsControl" class="page hidden">
+      <div class="card">
+        <div class="card-title">
+          <h2><i class="fa-solid fa-chart-column"></i> التحكم بالإحصائيات</h2>
+          <div class="small-note">اختر الحقول التي تريد أن تظهر كإحصائيات داخل كل قسم. مثال: الجنس، الحالة، نوع الجائزة، حالة الصنف.</div>
+        </div>
+        <div class="form form-3">
+          <div>
+            <label>القسم</label>
+            <select id="statsSectionSelect">
+              <option value="employees">بيانات الموظفين</option>
+              <option value="leaders">رواد ورائدات النشاط</option>
+              <option value="programs">البرامج والمشاريع</option>
+              <option value="awards">جوائز القسم</option>
+              <option value="assets">العهد والأصناف</option>
+            </select>
+          </div>
+          <div>
+            <label>ملاحظة</label>
+            <input value="الإحصائيات تتغير حسب الحقول المختارة" readonly>
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button id="saveStatsControlBtn" class="btn primary" style="width:100%"><i class="fa-solid fa-floppy-disk"></i> حفظ الإحصائيات</button>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:18px">
+          <button id="selectAllStatsFieldsBtn" class="btn blue"><i class="fa-solid fa-check-double"></i> تحديد كل الحقول</button>
+          <button id="clearStatsFieldsBtn" class="btn gray"><i class="fa-solid fa-xmark"></i> إلغاء التحديد</button>
+          <button id="defaultStatsFieldsBtn" class="btn amber"><i class="fa-solid fa-rotate-left"></i> الإعداد الافتراضي</button>
+        </div>
+        <div class="stat-control-note"><i class="fa-solid fa-circle-info"></i> عند اختيار حقل مثل "الجنس" سيظهر داخل القسم توزيع البيانات حسب بنين/بنات أو ذكر/أنثى، وعند اختيار "حالة الصنف" يظهر توزيع العهد حسب الحالة.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <h2><i class="fa-solid fa-sliders"></i> الحقول التي تظهر في الإحصائيات</h2>
+          <div class="small-note" id="statsFieldsCountNote">0 حقل محدد</div>
+        </div>
+        <div id="statsFieldsBox" class="stats-control-grid"></div>
+      </div>
+    </section>
+
+    <section id="reports" class="page hidden">
+      <div class="reports-hero">
+        <div>
+          <span class="report-kicker"><i class="fa-solid fa-print"></i> مركز التقارير الرسمي</span>
+          <h2>إنشاء التقارير والطباعة</h2>
+          <p>اختر نوع التقرير، طبّق الفلاتر، حدد الأعمدة، ثم صدّر Excel أو اطبع PDF بتنسيق رسمي.</p>
+        </div>
+        <div class="report-hero-actions">
+          <button id="buildReportBtn" class="btn primary"><i class="fa-solid fa-arrows-rotate"></i> تحديث المعاينة</button>
+          <button id="exportReportExcelBtn" class="btn blue"><i class="fa-solid fa-file-excel"></i> تصدير Excel</button>
+          <button id="printReportBtn" class="btn purple"><i class="fa-solid fa-file-pdf"></i> طباعة / PDF</button>
+        </div>
+      </div>
+
+      <div class="reports-layout">
+        <div class="report-controls-card">
+          <div class="panel-title"><i class="fa-solid fa-sliders"></i><div><b>إعداد التقرير</b><span>النوع والعنوان والفلاتر</span></div></div>
+          <div class="report-type-grid">
+            <label class="report-pick"><input type="radio" name="reportPick" value="employees" checked><i class="fa-solid fa-users-gear"></i><span>الموظفون</span></label>
+            <label class="report-pick"><input type="radio" name="reportPick" value="leaders"><i class="fa-solid fa-user-tie"></i><span>الرواد</span></label>
+            <label class="report-pick"><input type="radio" name="reportPick" value="programs"><i class="fa-solid fa-calendar-check"></i><span>البرامج</span></label>
+            <label class="report-pick"><input type="radio" name="reportPick" value="awards"><i class="fa-solid fa-trophy"></i><span>الجوائز</span></label>
+            <label class="report-pick"><input type="radio" name="reportPick" value="assets"><i class="fa-solid fa-boxes-stacked"></i><span>العُهد</span></label>
+            <label class="report-pick"><input type="radio" name="reportPick" value="retirement"><i class="fa-solid fa-user-clock"></i><span>التقاعد</span></label>
+          </div>
+          <select id="reportType" class="hidden"><option value="employees">بيانات الموظفين</option><option value="leaders">بيانات الرواد</option><option value="programs">البرامج والمشاريع</option><option value="awards">جوائز القسم</option><option value="assets">العهد والأصناف</option><option value="retirement">تقرير التقاعد</option></select>
+          <div class="report-form-grid">
+            <div class="wide"><label>عنوان التقرير</label><input id="reportTitle" value="بيان إحصائي بقسم النشاط الطلابي"></div>
+            <div><label>فلتر الجنس</label><select id="reportGender"><option value="">الكل</option><option>بنين</option><option>بنات</option><option>ذكر</option><option>أنثى</option></select></div>
+            <div><label>بحث داخل التقرير</label><input id="reportSearch" placeholder="اسم / مدرسة / قطاع / جائزة"></div>
+          </div>
+        </div>
+
+        <div class="report-columns-card">
+          <div class="columns-head new-head">
+            <div class="panel-title"><i class="fa-solid fa-table-columns"></i><div><b>أعمدة التقرير</b><span>حدد البيانات التي تريد ظهورها</span></div></div>
+            <span id="selectedColumnsCount" class="selected-count">0 عمود محدد</span>
+          </div>
+          <div class="columns-actions modern">
+            <button id="selectAllColumnsBtn" class="btn primary" type="button"><i class="fa-solid fa-check-double"></i> تحديد الكل</button>
+            <button id="clearColumnsBtn" class="btn gray" type="button"><i class="fa-solid fa-xmark"></i> إلغاء التحديد</button>
+          </div>
+          <div id="reportColumns" class="columns-grid modern-grid"></div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-title"><i class="fa-solid fa-eye"></i><div><b>معاينة التقرير</b><span>شكل التقرير قبل الطباعة أو التصدير</span></div></div>
+        <div class="print-area" id="printArea"><div class="print-page"><div class="print-head"><i class="fa-solid fa-book-open-reader" style="font-size: 34px; color: #005a43;"></i><div class="center"><div>المملكة العربية السعودية</div><div>وزارة التعليم</div><div>الإدارة العامة للتعليم بمنطقة المدينة المنورة</div><div>الشؤون التعليمية - إدارة أداء التعليم</div><div>قسم النشاط الطلابي</div></div><i class="fa-solid fa-school" style="font-size: 34px; color: #005a43;"></i></div><div id="printTitle" class="print-title"></div><div id="printMeta" class="print-meta"></div><div style="overflow-x:auto"><table id="printTable" class="print-table"></table></div><div class="sign"><div></div><div><div>رئيس قسم النشاط الطلابي</div><div id="signatureBox" class="signature"></div><div id="leaderNamePrint">د. محمد بن علي الحربي</div></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- قسم الإعدادات المطور بالكامل مع حقل رفع صورة التوقيع والتبديل التفاعلي -->
+    <section id="settings" class="page hidden">
+      <div class="card">
+        <div class="card-title"><h2>إعدادات الاعتماد والتوقيع للمخرجات الرسمية</h2></div>
+        <div class="form">
+          <div>
+            <label>اسم رئيس القسم الثلاثي/الرباعي</label>
+            <input id="leaderName" value="د. محمد بن علي الحربي">
+          </div>
+          <div>
+            <label>نمط واعتماد التوقيع للـ PDF</label>
+            <select id="sigTypeSelect">
+              <option value="text">توقيع نصي إلكتروني (رقمي)</option>
+              <option value="image">رفع صورة التوقيع الفعلي (PNG/JPG)</option>
+              <option value="none">بدون توقيع (الاسم فقط)</option>
+            </select>
+          </div>
+          <div id="settingsSigTextInput">
+            <label>نص التوقيع الرقمي السريع</label>
+            <input id="signatureText" value="M. Al-Harbi">
+          </div>
+          <div id="settingsSigImageInput" class="hidden">
+            <label>اختيار ملف صورة التوقيع (يفضل خلفية شفافة)</label>
+            <input id="signatureFile" type="file" accept="image/*">
+            <div id="sigPreviewContainer" style="margin-top: 10px;" class="hidden">
+              <span style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">معاينة الصورة المرفوعة:</span>
+              <div class="sig-img-wrap" style="border:1px dashed var(--line); padding:6px; background:#fafafa; border-radius:8px">
+                <img id="sigPreviewImg" src="" style="max-height:40px; object-fit:contain">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="saveSettingsBtn" class="btn primary"><i class="fa-solid fa-circle-check"></i> حفظ واعتماد الإعدادات</button>
+        </div>
+      </div>
+    </section>
+    
+    <section id="deleted" class="page hidden"><div class="card"><div class="card-title"><h2>سلة المحذوفات</h2></div><div id="deletedList"></div></div></section>
+  </main>
+</div>
+<script>
+'use strict';
+const defaultEmployeeFields=['الهوية الوطنية','الاسم','الكادر','تاريخ الميلاد','الجنس','رقم الجوال','حالة الموظف','تاريخ التعيين','رقم الوظيفة','مسمى الوظيفة','المرتبة','الدرجة'];
+const defaultLeaderFields=['الاسم','الجنس','السجل','المدرسة','القطاع','رقم الجوال','البريد الإلكتروني','الصفة','المؤهل العلمي','التخصص','عدد الحصص','نوع التكليف','تاريخ التكليف'];
+let employeeFields=[...defaultEmployeeFields];
+let leaderFields=[...defaultLeaderFields];
+const defaultProgramFields=['اسم البرنامج','العام الدراسي','المشرف الأساسي','المشرف المساند','تاريخ البداية','تاريخ النهاية','الحالة'];
+const defaultAwardFields=['اسم الجائزة','العام','اسم المدرسة','اسم الحاصل على جائزة','سجل الطالب','رقم الجوال','الصف الدراسي','جهة الجائزة','المركز','نوعها','المشرف'];
+const defaultAssetFields=['اسم الصنف','رقم الصنف','العدد','حالة الصنف'];
+let programFields=[...defaultProgramFields];
+let awardFields=[...defaultAwardFields];
+let assetFields=[...defaultAssetFields];
+const pageLabels={dashboard:'لوحة التحكم',employees:'بيانات الموظفين',leaders:'رواد ورائدات النشاط',programs:'البرامج والمشاريع',awards:'جوائز القسم',assets:'العهد والأصناف',backup:'النسخ الاحتياطي',permissions:'الصلاحيات والمستخدمون',reports:'التقارير والطباعة',fieldsManager:'إدارة الحقول',statsControl:'التحكم بالإحصائيات',settings:'التوقيع والاعتماد',deleted:'سلة المحذوفات'};
+const protectedPages=Object.keys(pageLabels);
+function defaultStatConfig(){return {employees:['الجنس','الكادر','حالة الموظف'],leaders:['الجنس','القطاع','المدرسة'],programs:['العام الدراسي','المشرف الأساسي'],awards:['نوعها','العام','المركز'],assets:['حالة الصنف']}}
+let currentUser=null;
+let data=loadData(), edit={employees:null,leaders:null,programs:null,awards:null,assets:null,users:null}, timer=null, loadedSignatureImgBase64='';
+const $=id=>document.getElementById(id);
+applyFieldSettings();
+
+function defaultSettings(){return {leaderName:'د. محمد بن علي الحربي',signatureText:'M. Al-Harbi',sigType:'text',sigImgBase64:'',fieldConfig:{employees:[...defaultEmployeeFields],leaders:[...defaultLeaderFields],programs:[...defaultProgramFields],awards:[...defaultAwardFields],assets:[...defaultAssetFields]},statConfig:defaultStatConfig(),users:[{id:'admin',employeeName:'مدير النظام',username:'admin',password:'123456',role:'admin',pages:[...protectedPages]}]}}
+function normalizeSettings(st={}){const d=defaultSettings();return {...d,...st,fieldConfig:{...d.fieldConfig,...(st.fieldConfig||{})},statConfig:{...d.statConfig,...(st.statConfig||{})},users:Array.isArray(st.users)&&st.users.length?st.users:d.users}}
+function loadData(){
+  try{
+    const v=JSON.parse(localStorage.getItem('studentActivitySystemV2')||'{}');
+    return {
+      employees:v.employees||[],
+      leaders:v.leaders||[],
+      programs:v.programs||[],
+      awards:v.awards||[],
+      assets:v.assets||[],
+      deleted:v.deleted||[],
+      settings:normalizeSettings(v.settings)
+    }
+  }catch{
+    return {employees:[],leaders:[],programs:[],awards:[],assets:[],deleted:[],settings:defaultSettings()}
+  }
+}
+function save(){data.settings=normalizeSettings(data.settings);data.settings.fieldConfig={employees:[...employeeFields],leaders:[...leaderFields],programs:[...programFields],awards:[...awardFields],assets:[...assetFields]};localStorage.setItem('studentActivitySystemV2',JSON.stringify(data));localStorage.setItem('studentActivitySystemLastSave',new Date().toLocaleString('ar-SA'));stats();calculateSupervisorsProgramsCount();updateBackupInfo();}
+function toast(m){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.innerHTML='<i class="fa-solid fa-circle-check" style="color:#4ade80"></i> '+m;document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}
+function esc(v=''){return String(v??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function hasAccess(page){return currentUser?.role==='admin'||currentUser?.pages?.includes(page)}
+function firstAllowedPage(){return protectedPages.find(p=>hasAccess(p))||'dashboard'}
+function applyPermissions(){
+  document.querySelectorAll('[data-page]').forEach(btn=>{btn.style.display=hasAccess(btn.dataset.page)?'':'none'});
+  document.querySelectorAll('.nav-group').forEach(group=>{
+    const visibleButtons=[...group.querySelectorAll('[data-page]')].some(btn=>btn.style.display!=='none');
+    group.style.display=visibleButtons?'':'none';
+  });
+}
+
+function getCurrentUserDisplayName(){
+  if(!currentUser) return '';
+  return currentUser.employeeName || currentUser.username || 'المستخدم';
+}
+
+function updateWelcomeUser(){
+  const box = $('welcomeUser');
+  if(!box) return;
+  const name = getCurrentUserDisplayName();
+  if(name){
+    box.classList.remove('hidden');
+    box.innerHTML = `<i class="fa-solid fa-user-check"></i><span>مرحباً ${esc(name)} 👋</span>`;
+  }else{
+    box.classList.add('hidden');
+    box.innerHTML = `<i class="fa-solid fa-user-check"></i><span>مرحباً</span>`;
+  }
+}
+
+function login(){
+  const u=$('username').value.trim(), p=$('password').value.trim();
+  const users=normalizeSettings(data.settings).users;
+  const found=users.find(x=>x.username===u&&x.password===p);
+  if(found){
+    currentUser=found;
+    $('loginPage').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    applyPermissions();
+    renderAll();
+    updateWelcomeUser();
+    showPage(firstAllowedPage());
+    toast('مرحباً '+getCurrentUserDisplayName()+' 👋');
+  }else toast('بيانات الدخول غير صحيحة')
+}
+
+function showPage(id){
+  if(currentUser && !hasAccess(id)){toast('ليس لديك صلاحية الدخول لهذه الصفحة');return;}
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  const titles={dashboard:['لوحة التحكم','إحصائيات سريعة وتنظيم بيانات القسم.'],employees:['بيانات الموظفين','إدخال واستيراد وفرز بيانات موظفي النشاط.'],leaders:['رواد ورائدات النشاط','إدارة بيانات الرواد والمدارس والقطاعات.'],programs:['البرامج والمشاريع','ربط البرامج بالمشرفين ومتابعة الحالة وعمليات التوزيع الزمني.'],awards:['جوائز القسم','توثيق الجوائز وربطها بمشرفي ومشرفات القسم.'],assets:['العهد والأصناف','إدارة العهد: الصنف والرقم والعدد والحالة.'],backup:['النسخ الاحتياطي','حفظ واستعادة جميع بيانات النظام.'],permissions:['الصلاحيات والمستخدمون','إنشاء حسابات دخول وتحديد صفحات الوصول لكل موظف.'],fieldsManager:['إدارة الحقول','إضافة وحذف حقول الموظفين والرواد وتحديث النماذج والتقارير.'],statsControl:['التحكم بالإحصائيات','تحديد الحقول التي تظهر كبطاقات إحصائية داخل الأقسام.'],reports:['التقارير والطباعة','فلترة البيانات وتصدير Excel والطباعة PDF.'],settings:['التوقيع والاعتماد','ضبط بيانات رئيس القسم والتوقيع والاعتماد.'],deleted:['سلة المحذوفات','استرجاع أو حذف السجلات نهائياً.']};
+  $('pageTitle').textContent=titles[id][0];
+  $('pageDesc').textContent=titles[id][1];
+  if(id=='programs') { fillSupervisorLists(); calculateSupervisorsProgramsCount(); renderPrograms(); }
+  if(id=='awards') { fillSupervisorLists(); fillAwardSupervisorFilter(); renderAwards(); }
+  if(id=='assets') { renderAssets(); }
+  if(id=='backup') { updateBackupInfo(); }
+  if(id=='permissions') { renderPermissions(); }
+  if(id=='fieldsManager') { renderFieldsManager(); }
+  if(id=='statsControl') { renderStatsControl(); }
+  if(id=='reports'){buildColumns();buildReport()}
+  if(id=='deleted')renderDeleted();
+  if(id=='settings')syncSettingsUI();
+}
+
+
+function applyFieldSettings(){
+  const cfg=data?.settings?.fieldConfig||{};
+  if(Array.isArray(cfg.employees)&&cfg.employees.length) employeeFields=[...cfg.employees];
+  if(Array.isArray(cfg.leaders)&&cfg.leaders.length) leaderFields=[...cfg.leaders];
+  if(Array.isArray(cfg.programs)&&cfg.programs.length) programFields=[...cfg.programs];
+  if(Array.isArray(cfg.awards)&&cfg.awards.length) awardFields=[...cfg.awards];
+  if(Array.isArray(cfg.assets)&&cfg.assets.length) assetFields=[...cfg.assets];
+}
+function fieldSectionFields(){
+  const v=$('fieldSectionSelect')?.value;
+  if(v==='leaders') return leaderFields;
+  if(v==='programs') return programFields;
+  if(v==='awards') return awardFields;
+  if(v==='assets') return assetFields;
+  return employeeFields;
+}
+function setFieldSectionFields(fields){
+  const v=$('fieldSectionSelect').value;
+  if(v==='leaders') leaderFields=[...fields];
+  else if(v==='programs') programFields=[...fields];
+  else if(v==='awards') awardFields=[...fields];
+  else if(v==='assets') assetFields=[...fields];
+  else employeeFields=[...fields];
+}
+function defaultFieldsForSection(){
+  const v=$('fieldSectionSelect')?.value;
+  if(v==='leaders') return defaultLeaderFields;
+  if(v==='programs') return defaultProgramFields;
+  if(v==='awards') return defaultAwardFields;
+  if(v==='assets') return defaultAssetFields;
+  return defaultEmployeeFields;
+}
+function requiredFieldForSection(){
+  const v=$('fieldSectionSelect')?.value;
+  if(v==='programs') return 'اسم البرنامج';
+  if(v==='awards') return 'اسم الجائزة';
+  if(v==='assets') return 'اسم الصنف';
+  return 'الاسم';
+}
+function renderFieldsManager(){
+  const select=$('fieldSectionSelect'); if(!select) return;
+  const fields=fieldSectionFields();
+  $('fieldsCountNote').textContent=fields.length+' حقل';
+  $('fieldsListBox').innerHTML=fields.map((f,i)=>`
+    <label class="column-card field-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span><i class="fa-solid fa-grip-vertical" style="color:var(--gold)"></i> ${esc(f)}</span>
+      <button class="btn red" style="padding:7px 10px;border-radius:10px" onclick="deleteCustomField(${i})" ${f===requiredFieldForSection()?'disabled title="حقل أساسي لا يحذف"':''}><i class="fa-solid fa-trash"></i></button>
+    </label>`).join('');
+}
+function rebuildDynamicForms(){
+  buildForm('employeeForm',employeeFields,'employees');
+  buildForm('leaderForm',leaderFields,'leaders');
+  buildForm('awardForm',awardFields,'awards');
+  buildForm('assetForm',assetFields,'assets');
+  buildProgramExtraForm();
+  fillSupervisorLists();
+  bindFieldInputsAfterRebuild();
+  renderAll();
+}
+function bindFieldInputsAfterRebuild(){
+  ['empSearch','empGenderFilter','empCadreFilter','empStatusFilter'].forEach(id=>$(id)?.addEventListener('input',renderEmployees));
+  ['leaderSearch','leaderGenderFilter','leaderSectorFilter','leaderSchoolFilter'].forEach(id=>$(id)?.addEventListener('input',renderLeaders));
+}
+function addCustomField(){
+  const name=$('newFieldName').value.trim();
+  if(!name) return toast('اكتب اسم الحقل أولاً');
+  let fields=fieldSectionFields();
+  if(fields.includes(name)) return toast('هذا الحقل موجود مسبقاً');
+  fields.push(name);
+  setFieldSectionFields(fields);
+  $('newFieldName').value='';
+  data.settings.fieldConfig={employees:[...employeeFields],leaders:[...leaderFields],programs:[...programFields],awards:[...awardFields],assets:[...assetFields]};
+  save();
+  rebuildDynamicForms();
+  renderFieldsManager();
+  toast('تمت إضافة الحقل وتحديث النماذج');
+}
+function deleteCustomField(index){
+  let fields=fieldSectionFields();
+  const name=fields[index];
+  if(name===requiredFieldForSection()) return toast('لا يمكن حذف الحقل الأساسي لهذا القسم');
+  if(!confirm('هل تريد حذف حقل: '+name+'؟ ستبقى البيانات القديمة محفوظة داخل السجلات لكن لن تظهر في الجدول.')) return;
+  fields.splice(index,1);
+  setFieldSectionFields(fields);
+  data.settings.fieldConfig={employees:[...employeeFields],leaders:[...leaderFields],programs:[...programFields],awards:[...awardFields],assets:[...assetFields]};
+  save();
+  rebuildDynamicForms();
+  renderFieldsManager();
+  toast('تم حذف الحقل من النموذج والجدول');
+}
+function resetCurrentFields(){
+  if(!confirm('استعادة الحقول الافتراضية للقسم المحدد؟')) return;
+  if($('fieldSectionSelect').value==='leaders') leaderFields=[...defaultLeaderFields]; else employeeFields=[...defaultEmployeeFields];
+  data.settings.fieldConfig={employees:[...employeeFields],leaders:[...leaderFields],programs:[...programFields],awards:[...awardFields],assets:[...assetFields]};
+  save();
+  rebuildDynamicForms();
+  renderFieldsManager();
+  toast('تمت استعادة الحقول الافتراضية');
+}
+
+function buildForm(containerId,fields,type){$(containerId).innerHTML=fields.map(f=>`<div><label>${f}</label>${inputFor(type,f)}</div>`).join('')}
+function getFields(type){return type==='employees'?employeeFields:(type==='leaders'?leaderFields:(type==='programs'?programFields:(type==='awards'?awardFields:assetFields)))}
+function inputFor(type,f){const id=`${type}_${f}`;if(type==='awards'&&f==='نوعها')return `<select id="${id}"><option></option><option>محلية</option><option>دولية</option></select>`;if(type==='awards'&&f==='المشرف')return `<select id="${id}"></select>`;if(f==='الجنس')return `<select id="${id}"><option></option><option>بنين</option><option>بنات</option><option>ذكر</option><option>أنثى</option></select>`;if(f==='الكادر')return `<select id="${id}"><option></option><option>مشرف</option><option>مشرفة</option><option>إداري</option><option>إدارية</option></select>`;if(f==='حالة الموظف')return `<select id="${id}"><option></option><option>على رأس العمل</option><option>مكلف</option><option>منقول</option><option>متقاعد</option></select>`;if(f.includes('تاريخ'))return `<input id="${id}" type="date">`;return `<input id="${id}" placeholder="${f}">`}
+
+function getRec(type,fields){
+  const r={id:edit[type]||Date.now()+Math.random()};
+  fields.forEach(f=>{
+    const el=document.getElementById(`${type}_${f}`);
+    r[f]=el?el.value.trim():''
+  });
+  return r;
+}
+
+function setRec(type,fields,r={}){
+  fields.forEach(f=>{
+    const el=document.getElementById(`${type}_${f}`);
+    if(el)el.value=r[f]||'';
+  });
+}
+
+function saveRecord(type){
+  const fields=getFields(type);
+  const r=getRec(type,fields);
+  const requiredName=type==='awards'?'اسم الجائزة':(type==='assets'?'اسم الصنف':'الاسم');
+  if(!r[requiredName])return toast('الحقل الأساسي إلزامي');
+  const i=data[type].findIndex(x=>String(x.id)===String(r.id));
+  if(i>-1)data[type][i]=r;else data[type].push(r);
+  edit[type]=null;
+  setRec(type,fields);
+  save();
+  renderAll();
+  toast('تم حفظ البيانات بنجاح');
+}
+
+function editRecord(type,id){
+  const r=data[type].find(x=>String(x.id)===String(id));
+  if(!r)return;
+  edit[type]=r.id;
+  showPage(type);
+  if(type==='awards') fillAwardSupervisorSelect();
+  setRec(type,getFields(type),r);
+}
+
+function deleteRecord(type,id){
+  const r=data[type].find(x=>String(x.id)===String(id));
+  if(!r)return;
+  const reason=prompt('سبب الحذف:');
+  if(!reason)return;
+  data[type]=data[type].filter(x=>String(x.id)!==String(id));
+  data.deleted.push({id:Date.now()+Math.random(),type,record:r,reason,date:new Date().toLocaleString('ar-SA')});
+  save();
+  renderAll();
+  toast('تم نقل السجل لسلة المحذوفات');
+}
+
+function filteredEmployees(){const q=$('empSearch').value.trim().toLowerCase(),g=$('empGenderFilter').value,c=$('empCadreFilter').value,s=$('empStatusFilter').value;return data.employees.filter(r=>(!q||Object.values(r).join(' ').toLowerCase().includes(q))&&(!g||r['الجنس']===g)&&(!c||r['الكادر']===c)&&(!s||r['حالة الموظف']===s))}
+function filteredLeaders(){const q=$('leaderSearch').value.trim().toLowerCase(),g=$('leaderGenderFilter').value,sec=$('leaderSectorFilter').value.trim().toLowerCase(),sch=$('leaderSchoolFilter').value.trim().toLowerCase();return data.leaders.filter(r=>(!q||Object.values(r).join(' ').toLowerCase().includes(q))&&(!g||r['الجنس']===g)&&(!sec||(r['القطاع']||'').toLowerCase().includes(sec))&&(!sch||(r['المدرسة']||'').toLowerCase().includes(sch)))}
+
+function table(id,fields,rows,type){
+  const t=$(id);
+  if(!rows.length){t.innerHTML='<tr><td class="empty">لا توجد بيانات</td></tr>';return}
+  t.innerHTML='<thead><tr>'+fields.map(f=>`<th>${f}</th>`).join('')+'<th>الإجراءات</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+fields.map(f=>`<td>${esc(r[f]||'-')}</td>`).join('')+`<td><div class="row-actions"><button class="btn blue" onclick="editRecord('${type}','${r.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn red" onclick="deleteRecord('${type}','${r.id}')"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('')+'</tbody>';
+}
+
+
+function countBy(rows, field){
+  const result={};
+  rows.forEach(r=>{const key=String(r[field]||'غير محدد').trim()||'غير محدد'; result[key]=(result[key]||0)+1;});
+  return result;
+}
+function countValue(rows, field, value){return rows.filter(r=>(r[field]||'')===value).length;}
+function uniqueCount(rows, field){return new Set(rows.map(r=>r[field]).filter(Boolean)).size;}
+function statCard(label,value,icon='fa-chart-simple',color=''){
+  return `<div class="mini-stat ${color}"><div class="meta"><b>${value}</b><span>${label}</span></div><i class="fa-solid ${icon}"></i></div>`;
+}
+function sectionRows(type){
+  if(type==='employees') return {all:data.employees||[], filtered:filteredEmployees()};
+  if(type==='leaders') return {all:data.leaders||[], filtered:filteredLeaders()};
+  if(type==='programs') return {all:data.programs||[], filtered:(data.programs||[]).filter(r=>!$('programSearch')?.value?.trim() || Object.values(r).join(' ').toLowerCase().includes($('programSearch').value.trim().toLowerCase()))};
+  if(type==='awards') return {all:data.awards||[], filtered:filteredAwards()};
+  if(type==='assets') return {all:data.assets||[], filtered:filteredAssets()};
+  return {all:[], filtered:[]};
+}
+function sectionMainLabel(type){
+  return {employees:'إجمالي الموظفين',leaders:'إجمالي الرواد',programs:'إجمالي البرامج',awards:'إجمالي الجوائز',assets:'إجمالي العهد'}[type]||'الإجمالي';
+}
+function sectionFieldsByType(type){
+  return {employees:employeeFields,leaders:leaderFields,programs:programFields,awards:awardFields,assets:assetFields}[type]||[];
+}
+function renderSectionStats(type){
+  const box=$(type+'Stats');
+  if(!box) return;
+  const rowsObj=sectionRows(type);
+  const rows=rowsObj.all, filtered=rowsObj.filtered;
+  const selected=((data.settings&&data.settings.statConfig&&data.settings.statConfig[type])||[]).filter(f=>sectionFieldsByType(type).includes(f));
+  let html='';
+  html+=statCard(sectionMainLabel(type), rows.length, type==='awards'?'fa-trophy':type==='assets'?'fa-boxes-stacked':type==='programs'?'fa-calendar-check':type==='leaders'?'fa-chalkboard-user':'fa-users','green');
+  html+=statCard('المعروض بعد الفلترة', filtered.length, 'fa-filter', 'blue');
+  if(!selected.length){
+    html+=statCard('لم يتم اختيار حقول', '—', 'fa-chart-column', 'amber');
+  }
+  const colors=['amber','purple','red','blue','green'];
+  selected.forEach((field,idx)=>{
+    const counts=countBy(filtered,field);
+    const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    if(!entries.length){
+      html+=statCard(field,0,'fa-chart-simple',colors[idx%colors.length]);
+    }else{
+      entries.forEach(([val,count],i)=>{
+        html+=statCard(`${field}: ${val}`,count,'fa-chart-column',colors[(idx+i)%colors.length]);
+      });
+    }
+  });
+  box.innerHTML=html;
+}
+
+function renderEmployees(){renderSectionStats('employees');table('employeesTable',employeeFields,filteredEmployees(),'employees');renderRetirement()}
+function renderLeaders(){renderSectionStats('leaders');table('leadersTable',leaderFields,filteredLeaders(),'leaders')}
+function supervisorOptions(){return '<option value="">غير محدد</option>'+data.employees.filter(e=>['مشرف','مشرفة'].includes(e['الكادر'])).map(e=>`<option value="${esc(e['الاسم'])}">${esc(e['الاسم'])}</option>`).join('')}
+function fillAwardSupervisorSelect(){const el=$('awards_المشرف'); if(el) el.innerHTML=supervisorOptions();}
+function fillAwardSupervisorFilter(){const el=$('awardSupervisorFilter'); if(el) el.innerHTML='<option value="">الكل</option>'+supervisorOptions().replace('<option value="">غير محدد</option>',''); fillAwardSupervisorSelect();}
+function filteredAwards(){
+  const q=$('awardSearch').value.trim().toLowerCase(), typ=$('awardTypeFilter').value, yr=$('awardYearFilter').value.trim().toLowerCase(), sup=$('awardSupervisorFilter').value;
+  return data.awards.filter(r=>(!q||Object.values(r).join(' ').toLowerCase().includes(q))&&(!typ||r['نوعها']===typ)&&(!yr||(r['العام']||'').toLowerCase().includes(yr))&&(!sup||r['المشرف']===sup));
+}
+function renderAwards(){renderSectionStats('awards');table('awardsTable',awardFields,filteredAwards(),'awards')}
+function filteredAssets(){
+  const q=$('assetSearch').value.trim().toLowerCase(), st=$('assetStatusFilter').value.trim().toLowerCase();
+  return data.assets.filter(r=>(!q||Object.values(r).join(' ').toLowerCase().includes(q))&&(!st||(r['حالة الصنف']||'').toLowerCase().includes(st)));
+}
+function renderAssets(){renderSectionStats('assets');table('assetsTable',assetFields,filteredAssets(),'assets')}
+
+
+function retirementInfo(birth){
+  if(!birth)return {retire:'-',left:'-',status:'غير محدد'};
+  const b=new Date(birth);
+  if(isNaN(b))return {retire:'-',left:'-',status:'غير محدد'};
+  const r=new Date(b);r.setFullYear(r.getFullYear()+60);
+  const diff=r-new Date();
+  if(diff<0)return {retire:r.toLocaleDateString('ar-SA'),left:'مستحق الآن',status:'مستحق'};
+  const days=Math.ceil(diff/86400000),years=Math.floor(days/365),months=Math.floor((days%365)/30);
+  return {retire:r.toLocaleDateString('ar-SA'),left:`${years} سنة و ${months} شهر`,status:'غير مستحق'};
+}
+
+function renderRetirement(){
+  const rows=data.employees.map(e=>{const x=retirementInfo(e['تاريخ الميلاد']);return {'الهوية الوطنية':e['الهوية الوطنية'],'الاسم':e['الاسم'],'الكادر':e['الكادر'],'تاريخ الميلاد':e['تاريخ الميلاد'],'تاريخ التقاعد':x.retire,'المتبقي':x.left,'الحالة':x.status}});
+  tableStatic('retirementTable',['الهوية الوطنية','الاسم','الكادر','تاريخ الميلاد','تاريخ التقاعد','المتبقي','الحالة'],rows);
+}
+
+function tableStatic(id,fields,rows){const t=$(id);if(!rows.length){t.innerHTML='<tr><td class="empty">لا توجد بيانات</td></tr>';return}t.innerHTML='<thead><tr>'+fields.map(f=>`<th>${f}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+fields.map(f=>`<td>${esc(r[f]||'-')}</td>`).join('')+'</tr>').join('')+'</tbody>'}
+
+function fillSupervisorLists(){
+  let opts='<option value="">غير محدد</option>'+data.employees.filter(e=>['مشرف','مشرفة'].includes(e['الكادر'])).map(e=>`<option>${esc(e['الاسم'])}</option>`).join('');
+  if($('progMainSup')) $('progMainSup').innerHTML=opts;
+  if($('progSubSup')) $('progSubSup').innerHTML=opts;
+  document.querySelectorAll('.supervisor-linked').forEach(sel=>{
+    const old=sel.value;
+    sel.innerHTML=opts;
+    sel.value=old;
+  });
+}
+
+function calculateSupervisorsProgramsCount() {
+  const container = $('supervisorStatsContainer');
+  if(!container) return;
+  container.innerHTML = "";
+  const supervisors = data.employees.filter(e => ['مشرف', 'مشرفة'].includes(e['الكادر']));
+  if(supervisors.length === 0) {
+    container.innerHTML = `<div class="empty" style="grid-column: 1/-1; padding: 20px !important;">لا يوجد موظفون بكادر مشرف/مشرفة لحساب البرامج لهم حالياً.</div>`;
+    return;
+  }
+  supervisors.forEach(sup => {
+    const name = sup['الاسم'];
+    const count = data.programs.filter(p => p['المشرف الأساسي'] === name || p['المشرف المساند'] === name).length;
+    const card = document.createElement('div');
+    card.className = 'sup-stat-card';
+    card.innerHTML = `
+      <div class="name-info">
+        <b>${esc(name)}</b>
+        <span>${esc(sup['الكادر'])}</span>
+      </div>
+      <div class="count-badge">${count}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+
+function buildProgramExtraForm(){
+  const box=$('programExtraForm');
+  if(!box) return;
+  const fixed=['اسم البرنامج','العام الدراسي','المشرف الأساسي','المشرف المساند','تاريخ البداية','تاريخ النهاية','الحالة'];
+  const extras=programFields.filter(f=>!fixed.includes(f));
+  box.innerHTML=extras.map(f=>`<div><label>${f}</label>${inputFor('programs',f)}</div>`).join('');
+  fillSupervisorLists();
+}
+function getProgramExtraRec(){
+  const r={};
+  const fixed=['اسم البرنامج','العام الدراسي','المشرف الأساسي','المشرف المساند','تاريخ البداية','تاريخ النهاية','الحالة'];
+  programFields.filter(f=>!fixed.includes(f)).forEach(f=>{const el=$(`programs_${f}`); if(el) r[f]=el.value.trim();});
+  return r;
+}
+function setProgramExtraRec(r={}){
+  const fixed=['اسم البرنامج','العام الدراسي','المشرف الأساسي','المشرف المساند','تاريخ البداية','تاريخ النهاية','الحالة'];
+  programFields.filter(f=>!fixed.includes(f)).forEach(f=>{const el=$(`programs_${f}`); if(el) el.value=r[f]||'';});
+}
+function saveProgram(){
+  const r={id:edit.programs||Date.now()+Math.random(),'اسم البرنامج':$('progName').value.trim(),'العام الدراسي':$('progYear').value,'المشرف الأساسي':$('progMainSup').value||'غير محدد','المشرف المساند':$('progSubSup').value||'غير محدد','تاريخ البداية':$('progStart').value,'تاريخ النهاية':$('progEnd').value,...getProgramExtraRec()};
+  if(!r['اسم البرنامج'])return toast('اسم البرنامج إلزامي');
+  if(!r['تاريخ البداية']||!r['تاريخ النهاية'])return toast('حدد تاريخ البداية والنهاية');
+  const i=data.programs.findIndex(x=>String(x.id)===String(r.id));
+  if(i>-1)data.programs[i]=r;else data.programs.push(r);
+  edit.programs=null;
+  clearProgram();
+  save();
+  renderPrograms();
+  toast('تم حفظ البرنامج وجدولة عداد الوقت بنجاح');
+}
+
+function programStatus(r){
+  const n=new Date(),s=new Date(r['تاريخ البداية']),e=new Date(r['تاريخ النهاية']);
+  if(n<s){
+    const diff=s-n;
+    const totalSecs=Math.floor(diff/1000);
+    const days=Math.floor(totalSecs/86400);
+    const hours=Math.floor((totalSecs%86400)/3600);
+    const mins=Math.floor((totalSecs%3600)/60);
+    const secs=totalSecs%60;
+    let timeStr="";
+    if(days>0)timeStr+=`${days} يوم و `;
+    timeStr+=`${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+    return `<div style="text-align:center"><span class="pill warn" style="margin-bottom:4px;display:inline-block">مجدول متبقي</span><br><div class="countdown-timer">${timeStr}</div></div>`;
+  }
+  if(n>e)return '<span class="pill neutral">منتهي</span>';
+  return '<span class="pill ok"><i class="fa-solid fa-spinner fa-spin"></i> مستمر حالياً</span>';
+}
+
+function getValidatedSupName(name) {
+  if (!name || name==='غير محدد') return 'غير محدد';
+  const exists=data.employees.some(e=>e['الاسم']===name);
+  return exists ? name : `<span style="color:var(--red);font-weight:bold">${name} (مشرف محذوف)</span>`;
+}
+
+function programCell(r,f){
+  if(f==='الحالة') return programStatus(r);
+  if(f==='العام الدراسي') return `<span class="pill neutral">${esc(r[f]||'-')}</span>`;
+  if(f==='المشرف الأساسي'||f==='المشرف المساند') return getValidatedSupName(r[f]);
+  return esc(r[f]||'-');
+}
+function renderPrograms(){
+  renderSectionStats('programs');
+  const q=$('programSearch').value.trim().toLowerCase();
+  const rows=data.programs.filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q));
+  const t=$('programsTable');
+  if(!rows.length){t.innerHTML='<tr><td class="empty">لا توجد برامج مضافة</td></tr>';return}
+  t.innerHTML='<thead><tr>'+programFields.map(f=>`<th>${f}</th>`).join('')+'<th>الإجراءات</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+programFields.map(f=>`<td>${programCell(r,f)}</td>`).join('')+`<td><div class="row-actions"><button class="btn blue" onclick="editProgram('${r.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn red" onclick="deleteProgram('${r.id}')"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('')+'</tbody>';
+}
+
+function editProgram(id){
+  const r=data.programs.find(x=>String(x.id)===String(id));
+  if(!r)return;
+  edit.programs=r.id;
+  fillSupervisorLists();
+  $('progName').value=r['اسم البرنامج'];
+  $('progYear').value=r['العام الدراسي'];
+  $('progMainSup').value=r['المشرف الأساسي'];
+  $('progSubSup').value=r['المشرف المساند'];
+  $('progStart').value=r['تاريخ البداية'];
+  $('progEnd').value=r['تاريخ النهاية'];
+  setProgramExtraRec(r);
+  showPage('programs');
+}
+
+function deleteProgram(id){
+  const r=data.programs.find(x=>String(x.id)===String(id));
+  if(!r)return;
+  const reason=prompt('سبب حذف البرنامج:');
+  if(!reason)return;
+  data.programs=data.programs.filter(x=>String(x.id)!==String(id));
+  data.deleted.push({id:Date.now()+Math.random(),type:'programs',record:{'الاسم':r['اسم البرنامج'],...r},reason,date:new Date().toLocaleString('ar-SA')});
+  save();
+  renderAll();
+  toast('تم ترحيل البرنامج لسلة المحذوفات');
+}
+
+function clearProgram(){['progName','progStart','progEnd'].forEach(id=>$(id).value='');$('progMainSup').value='';$('progSubSup').value='';setProgramExtraRec({});}
+
+function reportBase(){
+  const type=$('reportType').value,q=$('reportSearch').value.trim().toLowerCase(),g=$('reportGender').value;
+  let fields,rows;
+  if(type==='employees'){
+    fields=employeeFields;rows=data.employees.filter(r=>(!g||r['الجنس']===g));
+  }else if(type==='leaders'){
+    fields=leaderFields;rows=data.leaders.filter(r=>(!g||r['الجنس']===g));
+  }else if(type==='programs'){
+    fields=programFields;
+    rows=data.programs.map(r=>({
+      ...r,
+      'اسم البرنامج': r['اسم البرنامج'],
+      'العام الدراسي': r['العام الدراسي'],
+      'المشرف الأساسي': r['المشرف الأساسي'].includes('محذوف') ? r['المشرف الأساسي'] : (data.employees.some(e=>e['الاسم']===r['المشرف الأساسي']) ? r['المشرف الأساسي'] : r['المشرف الأساسي'] + ' (محذوف)'),
+      'المشرف المساند': r['المشرف المساند'].includes('محذوف') ? r['المشرف المساند'] : (data.employees.some(e=>e['الاسم']===r['المشرف المساند']) ? r['المشرف المساند'] : r['المشرف المساند'] + ' (محذوف)'),
+      'الحالة': programStatus(r).replace(/<[^>]+>/g,'').trim()
+    }));
+  }else if(type==='awards'){
+    fields=awardFields;
+    rows=data.awards.map(r=>({...r,'المشرف': data.employees.some(e=>e['الاسم']===r['المشرف']) || !r['المشرف'] ? r['المشرف'] : r['المشرف']+' (مشرف غير موجود)'}));
+  }else if(type==='assets'){
+    fields=assetFields;
+    rows=data.assets;
+  }else{
+    fields=['الهوية الوطنية','الاسم','الكادر','تاريخ الميلاد','تاريخ التقاعد','المتبقي','الحالة'];
+    rows=data.employees.map(e=>{const x=retirementInfo(e['تاريخ الميلاد']);return {'الهوية الوطنية':e['الهوية الوطنية'],'الاسم':e['الاسم'],'الكادر':e['الكادر'],'تاريخ الميلاد':e['تاريخ الميلاد'],'تاريخ التقاعد':x.retire,'المتبقي':x.left,'الحالة':x.status}}).filter(r=>(!g||data.employees.find(e=>e['الهوية الوطنية']===r['الهوية الوطنية'])?.['الجنس']===g));
+  }
+  rows=rows.filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q));
+  return {type,fields,rows};
+}
+
+function updateSelectedColumnsCount(){
+  const total=document.querySelectorAll('.repCol').length;
+  const selected=document.querySelectorAll('.repCol:checked').length;
+  const el=$('selectedColumnsCount');
+  if(el) el.textContent = `${selected} من ${total} أعمدة محددة`;
+}
+function autoReportTitle(){
+  const titles={employees:'تقرير بيانات موظفي النشاط الطلابي',leaders:'تقرير رواد ورائدات النشاط الطلابي',programs:'تقرير البرامج والمشاريع',awards:'تقرير الجوائز والإنجازات',assets:'تقرير العهد والأصناف',retirement:'تقرير التقاعد السني'};
+  $('reportTitle').value=titles[$('reportType').value]||'تقرير قسم النشاط الطلابي';
+}
+function buildColumns(){
+  const b=reportBase();
+  const oldSelected=new Set([...document.querySelectorAll('.repCol:checked')].map(x=>x.value));
+  const shouldKeepOld=oldSelected.size>0;
+  $('reportColumns').innerHTML=b.fields.map((f,i)=>{
+    const checked=shouldKeepOld ? oldSelected.has(f) : true;
+    return `<label class="col-card"><input type="checkbox" class="repCol" value="${esc(f)}" ${checked?'checked':''}><span class="check"><i class="fa-solid fa-check"></i></span><span>${esc(f)}</span></label>`;
+  }).join('');
+  updateSelectedColumnsCount();
+}
+function selectedCols(){const v=[...document.querySelectorAll('.repCol:checked')].map(x=>x.value);return v.length?v:reportBase().fields}
+function setAllReportColumns(checked){document.querySelectorAll('.repCol').forEach(x=>x.checked=checked);updateSelectedColumnsCount();buildReport()}
+
+function buildReport(){
+  const b=reportBase(),cols=selectedCols();
+  $('printTitle').textContent=$('reportTitle').value||'تقرير';
+  $('printMeta').innerHTML=`<span>عدد السجلات: ${b.rows.length}</span><span>تاريخ الإصدار: ${new Date().toLocaleDateString('ar-SA')}</span><span>نوع التقرير: ${$('reportType').selectedOptions[0].textContent}</span>`;
+  $('leaderNamePrint').textContent=data.settings.leaderName;
+  
+  // معالجة عرض التوقيع (صورة أو نص) في التقرير
+  const sigBox = $('signatureBox');
+  sigBox.innerHTML = "";
+  const sType = data.settings.sigType || 'text';
+  
+  if (sType === 'text') {
+    sigBox.className = "signature";
+    sigBox.textContent = data.settings.signatureText || "M. Al-Harbi";
+  } else if (sType === 'image' && data.settings.sigImgBase64) {
+    sigBox.className = "sig-img-wrap";
+    sigBox.style.margin = "auto";
+    sigBox.innerHTML = `<img src="${data.settings.sigImgBase64}" alt="توقيع معتمد">`;
+  } else {
+    sigBox.innerHTML = "";
+  }
+  
+  const t=$('printTable');
+  if(!b.rows.length){t.innerHTML='<tr><td class="empty">لا توجد بيانات مطابقة للفلاتر</td></tr>';return}
+  t.innerHTML='<thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+cols.map(c=>`<td>${esc(r[c]||'-')}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+
+function handleSettingsSigTypeChange() {
+  const type = $('sigTypeSelect').value;
+  if(type === 'text') {
+    $('settingsSigTextInput').classList.remove('hidden');
+    $('settingsSigImageInput').classList.add('hidden');
+  } else if(type === 'image') {
+    $('settingsSigTextInput').classList.add('hidden');
+    $('settingsSigImageInput').classList.remove('hidden');
+  } else {
+    $('settingsSigTextInput').classList.add('hidden');
+    $('settingsSigImageInput').classList.add('hidden');
+  }
+}
+
+function handleSignatureFileLoad(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    loadedSignatureImgBase64 = evt.target.result;
+    $('sigPreviewImg').src = loadedSignatureImgBase64;
+    $('sigPreviewContainer').classList.remove('hidden');
+    toast('تمت معاينة صورة التوقيع بنجاح، اضغط حفظ الإعدادات للاعتماد الفعلي.');
+  };
+  reader.readAsDataURL(file);
+}
+
+function syncSettingsUI() {
+  $('leaderName').value = data.settings.leaderName || 'د. محمد بن علي الحربي';
+  $('sigTypeSelect').value = data.settings.sigType || 'text';
+  $('signatureText').value = data.settings.signatureText || 'M. Al-Harbi';
+  loadedSignatureImgBase64 = data.settings.sigImgBase64 || '';
+  
+  handleSettingsSigTypeChange();
+  if(loadedSignatureImgBase64) {
+    $('sigPreviewImg').src = loadedSignatureImgBase64;
+    $('sigPreviewContainer').classList.remove('hidden');
+  } else {
+    $('sigPreviewContainer').classList.add('hidden');
+  }
+}
+
+function exportReport(){
+  const b=reportBase(),cols=selectedCols();
+  if(!b.rows.length)return toast('لا توجد بيانات للتصدير');
+  if(!window.XLSX)return toast('مكتبة Excel غير محملة');
+  const rows=b.rows.map(r=>Object.fromEntries(cols.map(c=>[c,r[c]||''])));
+  const ws=XLSX.utils.json_to_sheet(rows);ws['!rtl']=true;
+  ws['!cols']=cols.map(()=>({wch:22}));
+  cols.forEach((c,i)=>{const cell=XLSX.utils.encode_cell({r:0,c:i});if(ws[cell])ws[cell].s={font:{bold:true,color:{rgb:'FFFFFF'},name:'Tahoma'},fill:{fgColor:{rgb:'005A43'}},alignment:{horizontal:'center',readingOrder:2}}});
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,ws,'التقرير');
+  XLSX.writeFile(wb,'تقرير_قسم_النشاط_المفصل.xlsx');
+  toast('تم تصدير ملف Excel بنجاح');
+}
+
+function downloadTemplate(type){
+  const fields=getFields(type);
+  if(!window.XLSX)return toast('مكتبة Excel غير محملة');
+  const ws=XLSX.utils.aoa_to_sheet([fields]);ws['!rtl']=true;
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,ws,'النموذج');
+  XLSX.writeFile(wb,type==='employees'?'نموذج_الموظفين.xlsx':(type==='leaders'?'نموذج_رواد_النشاط.xlsx':(type==='awards'?'نموذج_جوائز_القسم.xlsx':'نموذج_العهد_والأصناف.xlsx')));
+}
+
+function importExcel(e,type){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const wb=XLSX.read(ev.target.result,{type:'binary'}),sheet=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:''}),fields=getFields(type);
+    data[type]=rows.map(row=>{const r={id:Date.now()+Math.random()};fields.forEach(f=>r[f]=row[f]||'');return r}).filter(r=>type==='awards'?r['اسم الجائزة']:(type==='assets'?r['اسم الصنف']:r['الاسم']));
+    save();
+    renderAll();
+    toast('تم استيراد الملف بنجاح');
+  };
+  reader.readAsBinaryString(file);
+  e.target.value='';
+}
+
+function deleteAll(type){
+  if(prompt('اكتب حذف للتأكيد النظّامي:')!=='حذف')return;
+  data[type]=[];
+  save();
+  renderAll();
+  toast('تم حذف مصفوفة البيانات بنجاح');
+}
+
+function renderDeleted(){
+  const box=$('deletedList');
+  if(!data.deleted.length){box.innerHTML='<div class="empty">لا توجد سجلات محذوفة بالأرشيف</div>';return}
+  box.innerHTML=data.deleted.map(x=>`<div class="card" style="box-shadow:none;margin-bottom:10px"><b>${esc(x.record['الاسم']||x.record['اسم الجائزة']||x.record['اسم الصنف']||'سجل')}</b><p style="color:var(--muted);font-weight:800">القسم المفقود: ${esc(x.type)} - مبرر الإجراء: ${esc(x.reason)} - تاريخ الإجراء: ${esc(x.date)}</p><div class="actions"><button class="btn primary" onclick="restoreDeleted('${x.id}')">استرجاع</button><button class="btn red" onclick="removeDeleted('${x.id}')">حذف نهائي</button></div></div>`).join('');
+}
+
+function restoreDeleted(id){
+  const x=data.deleted.find(d=>String(d.id)===String(id));
+  if(!x)return;
+  data[x.type].push(x.record);
+  data.deleted=data.deleted.filter(d=>String(d.id)!==String(id));
+  save();
+  renderAll();
+  renderDeleted();
+  toast('تم استرجاع السجل بنجاح');
+}
+
+function removeDeleted(id){
+  if(!confirm('تأكيد التدمير النهائي للسجل من قرص المتصفح؟'))return;
+  data.deleted=data.deleted.filter(d=>String(d.id)!==String(id));
+  save();
+  renderDeleted();
+  toast('تم الحذف النهائي للملف');
+}
+
+
+
+function clearUserForm(){
+  edit.users=null;
+  $('userEmployeeName').value='';
+  $('userUsername').value='';
+  $('userPassword').value='';
+  document.querySelectorAll('.userPageCheck').forEach(c=>c.checked=false);
+}
+function renderPermissions(){
+  const empOptions=['<option value="">اختر الموظف</option>'].concat(data.employees.map(e=>`<option value="${esc(e['الاسم'])}">${esc(e['الاسم'])}</option>`));
+  $('userEmployeeName').innerHTML=empOptions.join('');
+  $('userPermissionsBox').innerHTML=protectedPages.filter(p=>p!=='dashboard').map(p=>`<label class="column-card"><input type="checkbox" class="userPageCheck" value="${p}"> ${pageLabels[p]}</label>`).join('');
+  renderUsersTable();
+}
+function saveUser(){
+  const employeeName=$('userEmployeeName').value.trim();
+  const username=$('userUsername').value.trim();
+  const password=$('userPassword').value.trim();
+  const pages=[...document.querySelectorAll('.userPageCheck:checked')].map(c=>c.value);
+  if(!employeeName||!username||!password)return toast('اختر الموظف واكتب اسم المستخدم وكلمة المرور');
+  if(!pages.length)return toast('حدد صفحة واحدة على الأقل للمستخدم');
+  if(!pages.includes('dashboard')) pages.unshift('dashboard');
+  data.settings=normalizeSettings(data.settings);
+  const duplicate=data.settings.users.find(u=>u.username===username&&String(u.id)!==String(edit.users));
+  if(duplicate)return toast('اسم المستخدم موجود مسبقاً');
+  const rec={id:edit.users||Date.now()+Math.random(),employeeName,username,password,role:'user',pages};
+  const i=data.settings.users.findIndex(u=>String(u.id)===String(rec.id));
+  if(i>-1)data.settings.users[i]=rec;else data.settings.users.push(rec);
+  save();clearUserForm();renderPermissions();toast('تم حفظ المستخدم والصلاحيات');
+}
+function editUser(id){
+  const u=(data.settings.users||[]).find(x=>String(x.id)===String(id));
+  if(!u||u.role==='admin')return;
+  edit.users=u.id;
+  renderPermissions();
+  $('userEmployeeName').value=u.employeeName||'';
+  $('userUsername').value=u.username||'';
+  $('userPassword').value=u.password||'';
+  document.querySelectorAll('.userPageCheck').forEach(c=>c.checked=(u.pages||[]).includes(c.value));
+}
+function deleteUser(id){
+  const u=(data.settings.users||[]).find(x=>String(x.id)===String(id));
+  if(!u||u.role==='admin')return toast('لا يمكن حذف حساب مدير النظام');
+  if(!confirm('تأكيد حذف المستخدم؟'))return;
+  data.settings.users=data.settings.users.filter(x=>String(x.id)!==String(id));
+  save();renderPermissions();toast('تم حذف المستخدم');
+}
+function renderUsersTable(){
+  const t=$('usersTable'); if(!t)return;
+  const rows=(normalizeSettings(data.settings).users||[]);
+  t.innerHTML='<thead><tr><th>الموظف</th><th>اسم المستخدم</th><th>كلمة المرور</th><th>الصلاحيات</th><th>الإجراءات</th></tr></thead><tbody>'+rows.map(u=>`<tr><td>${esc(u.employeeName)}</td><td>${esc(u.username)}</td><td>${esc(u.password)}</td><td>${u.role==='admin'?'كل الصلاحيات':(u.pages||[]).map(p=>pageLabels[p]).filter(Boolean).join('، ')}</td><td><div class="row-actions">${u.role==='admin'?'<span class="pill ok">مدير النظام</span>':`<button class="btn blue" onclick="editUser('${u.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn red" onclick="deleteUser('${u.id}')"><i class="fa-solid fa-trash"></i></button>`}</div></td></tr>`).join('')+'</tbody>';
+}
+
+function renderStatsControl(){
+  const section=$('statsSectionSelect')?.value || 'employees';
+  const fields=sectionFieldsByType(section);
+  const selected=new Set((data.settings.statConfig&&data.settings.statConfig[section])||[]);
+  const box=$('statsFieldsBox');
+  if(!box) return;
+  box.innerHTML=fields.map(f=>`<label class="stat-field-card"><input type="checkbox" class="statsFieldCheck" value="${esc(f)}" ${selected.has(f)?'checked':''}> <span>${esc(f)}</span></label>`).join('');
+  updateStatsFieldsCount();
+}
+function updateStatsFieldsCount(){
+  const count=document.querySelectorAll('.statsFieldCheck:checked').length;
+  if($('statsFieldsCountNote')) $('statsFieldsCountNote').textContent=count+' حقل محدد';
+}
+function saveStatsControl(){
+  const section=$('statsSectionSelect').value;
+  const fields=[...document.querySelectorAll('.statsFieldCheck:checked')].map(x=>x.value);
+  data.settings=normalizeSettings(data.settings);
+  data.settings.statConfig[section]=fields;
+  save();
+  renderSectionStats(section);
+  updateStatsFieldsCount();
+  toast('تم حفظ إعدادات الإحصائيات للقسم المحدد');
+}
+function setDefaultStatsForCurrentSection(){
+  const section=$('statsSectionSelect').value;
+  data.settings=normalizeSettings(data.settings);
+  data.settings.statConfig[section]=defaultStatConfig()[section]||[];
+  renderStatsControl();
+  toast('تم استعادة الإعداد الافتراضي لهذا القسم');
+}
+
+function updateBackupInfo(){
+  if(!$('backupEmpCount')) return;
+  $('backupEmpCount').textContent=data.employees.length;
+  $('backupLeaderCount').textContent=data.leaders.length;
+  $('backupAwardCount').textContent=(data.awards||[]).length;
+  $('backupAssetCount').textContent=(data.assets||[]).length;
+  const raw=JSON.stringify(data);
+  const kb=(new Blob([raw]).size/1024).toFixed(1);
+  $('backupSize').value=kb+' KB';
+  $('backupLastSave').value=localStorage.getItem('studentActivitySystemLastSave') || 'لم يتم تسجيل تاريخ بعد';
+  $('backupStatus').value='جاهز للنسخ أو الاستعادة';
+}
+
+function downloadBackup(){
+  try{
+    const payload={
+      app:'نظام قسم النشاط الطلابي',
+      version:'final-backup-1',
+      exportedAt:new Date().toISOString(),
+      data:data
+    };
+    const text=JSON.stringify(payload,null,2);
+    const blob=new Blob([text],{type:'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    const d=new Date();
+    const stamp=d.toISOString().slice(0,10)+'_'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+    a.href=url;
+    a.download='نسخة_احتياطية_نظام_النشاط_'+stamp+'.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    $('backupStatus') && ($('backupStatus').value='تم إنشاء النسخة الاحتياطية');
+    toast('تم تحميل النسخة الاحتياطية بنجاح');
+  }catch(err){
+    toast('تعذر إنشاء النسخة الاحتياطية');
+  }
+}
+
+function restoreBackup(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const parsed=JSON.parse(ev.target.result);
+      const incoming=parsed.data || parsed;
+      const required=['employees','leaders','programs'];
+      if(!incoming || !required.every(k=>Array.isArray(incoming[k]))) throw new Error('invalid');
+      if(!confirm('سيتم استبدال بيانات النظام الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟')){ e.target.value=''; return; }
+      data={
+        employees:Array.isArray(incoming.employees)?incoming.employees:[],
+        leaders:Array.isArray(incoming.leaders)?incoming.leaders:[],
+        programs:Array.isArray(incoming.programs)?incoming.programs:[],
+        awards:Array.isArray(incoming.awards)?incoming.awards:[],
+        assets:Array.isArray(incoming.assets)?incoming.assets:[],
+        deleted:Array.isArray(incoming.deleted)?incoming.deleted:[],
+        settings:normalizeSettings(incoming.settings)
+      };
+      save();
+      renderAll();
+      updateBackupInfo();
+      toast('تمت استعادة النسخة الاحتياطية بنجاح');
+    }catch(err){
+      toast('ملف النسخة غير صالح أو تالف');
+    }finally{
+      e.target.value='';
+    }
+  };
+  reader.readAsText(file,'utf-8');
+}
+
+function clearAllSystemData(){
+  if(prompt('اكتب تفريغ للتأكيد:')!=='تفريغ') return;
+  data={employees:[],leaders:[],programs:[],awards:[],assets:[],deleted:[],settings:normalizeSettings(data.settings)};
+  save();
+  renderAll();
+  updateBackupInfo();
+  toast('تم تفريغ جميع البيانات مع الإبقاء على إعدادات الاعتماد');
+}
+
+function stats(){
+  $('empCount').textContent=data.employees.length;
+  $('leaderCount').textContent=data.leaders.length;
+  $('schoolCount').textContent=new Set(data.leaders.map(x=>x['المدرسة']).filter(Boolean)).size;
+  $('programCount').textContent=data.programs.length;
+  $('awardCount').textContent=data.awards.length;
+  $('assetCount').textContent=data.assets.length;
+  $('deletedCount').textContent=data.deleted.length;
+}
+
+function renderAll(){renderEmployees();renderLeaders();fillSupervisorLists();fillAwardSupervisorFilter();calculateSupervisorsProgramsCount();renderPrograms();renderAwards();renderAssets();renderDeleted();renderPermissions();renderStatsControl();stats();buildReport()}
+
+function bind(){
+  $('loginBtn').onclick=login;
+  $('logoutBtn').onclick=()=>{currentUser=null;updateWelcomeUser();$('app').classList.add('hidden');$('loginPage').classList.remove('hidden')};
+  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+  
+  ['empSearch','empGenderFilter','empCadreFilter','empStatusFilter'].forEach(id=>$(id).addEventListener('input',renderEmployees));
+  ['leaderSearch','leaderGenderFilter','leaderSectorFilter','leaderSchoolFilter'].forEach(id=>$(id).addEventListener('input',renderLeaders));
+  $('programSearch').oninput=renderPrograms;
+  $('awardSearch').oninput=renderAwards;
+  ['awardTypeFilter','awardYearFilter','awardSupervisorFilter'].forEach(id=>$(id).addEventListener('input',renderAwards));
+  $('assetSearch').oninput=renderAssets;
+  $('assetStatusFilter').addEventListener('input',renderAssets);
+  
+  $('resetEmpFiltersBtn').onclick=()=>{['empSearch','empGenderFilter','empCadreFilter','empStatusFilter'].forEach(id=>$(id).value='');renderEmployees();toast('تم تصفير فلاتر الموظفين')};
+  $('resetLeaderFiltersBtn').onclick=()=>{['leaderSearch','leaderGenderFilter','leaderSectorFilter','leaderSchoolFilter'].forEach(id=>$(id).value='');renderLeaders();toast('تم تصفير فلاتر الرواد')};
+  $('resetAwardFiltersBtn').onclick=()=>{['awardSearch','awardTypeFilter','awardYearFilter','awardSupervisorFilter'].forEach(id=>$(id).value='');renderAwards();toast('تم تصفير فلاتر الجوائز')};
+  $('resetAssetFiltersBtn').onclick=()=>{['assetSearch','assetStatusFilter'].forEach(id=>$(id).value='');renderAssets();toast('تم تصفير فلاتر العهد')};
+  
+  $('saveEmployeeBtn').onclick=()=>saveRecord('employees');
+  $('clearEmployeeBtn').onclick=()=>{edit.employees=null;setRec('employees',employeeFields);toast('الاستمارة جاهزة لإدخال موظف جديد')};
+  $('templateEmployeeBtn').onclick=()=>downloadTemplate('employees');
+  $('importEmployeeInput').onchange=e=>importExcel(e,'employees');
+  $('deleteAllEmployeeBtn').onclick=()=>deleteAll('employees');
+  
+  $('saveLeaderBtn').onclick=()=>saveRecord('leaders');
+  $('clearLeaderBtn').onclick=()=>{edit.leaders=null;setRec('leaders',leaderFields);toast('الاستمارة جاهزة لإدخال رائد جديد')};
+  $('templateLeaderBtn').onclick=()=>downloadTemplate('leaders');
+  $('importLeaderInput').onchange=e=>importExcel(e,'leaders');
+  $('deleteAllLeaderBtn').onclick=()=>deleteAll('leaders');
+  
+  $('saveAwardBtn').onclick=()=>saveRecord('awards');
+  $('clearAwardBtn').onclick=()=>{edit.awards=null;setRec('awards',awardFields);fillAwardSupervisorSelect();toast('الاستمارة جاهزة لإدخال جائزة جديدة')};
+  $('templateAwardBtn').onclick=()=>downloadTemplate('awards');
+  $('importAwardInput').onchange=e=>importExcel(e,'awards');
+  $('deleteAllAwardBtn').onclick=()=>deleteAll('awards');
+
+  $('saveAssetBtn').onclick=()=>saveRecord('assets');
+  $('clearAssetBtn').onclick=()=>{edit.assets=null;setRec('assets',assetFields);toast('الاستمارة جاهزة لإدخال عهدة جديدة')};
+  $('templateAssetBtn').onclick=()=>downloadTemplate('assets');
+  $('importAssetInput').onchange=e=>importExcel(e,'assets');
+  $('deleteAllAssetBtn').onclick=()=>deleteAll('assets');
+
+  $('downloadBackupBtn').onclick=downloadBackup;
+  $('restoreBackupInput').onchange=restoreBackup;
+  $('previewBackupBtn').onclick=updateBackupInfo;
+  $('clearAllSystemBtn').onclick=clearAllSystemData;
+  $('saveUserBtn').onclick=saveUser;
+  $('clearUserBtn').onclick=()=>{clearUserForm();toast('النموذج جاهز لمستخدم جديد')};
+  $('fieldSectionSelect').onchange=renderFieldsManager;
+  $('addFieldBtn').onclick=addCustomField;
+  $('saveFieldsBtn').onclick=()=>{data.settings.fieldConfig={employees:[...employeeFields],leaders:[...leaderFields],programs:[...programFields],awards:[...awardFields],assets:[...assetFields]};save();rebuildDynamicForms();renderFieldsManager();toast('تم حفظ الحقول وتحديث النظام')};
+  $('resetFieldsBtn').onclick=resetCurrentFields;
+  $('statsSectionSelect').onchange=renderStatsControl;
+  $('saveStatsControlBtn').onclick=saveStatsControl;
+  $('selectAllStatsFieldsBtn').onclick=()=>{document.querySelectorAll('.statsFieldCheck').forEach(x=>x.checked=true);updateStatsFieldsCount();};
+  $('clearStatsFieldsBtn').onclick=()=>{document.querySelectorAll('.statsFieldCheck').forEach(x=>x.checked=false);updateStatsFieldsCount();};
+  $('defaultStatsFieldsBtn').onclick=setDefaultStatsForCurrentSection;
+  $('statsFieldsBox').addEventListener('change',updateStatsFieldsCount);
+  
+  $('saveProgramBtn').onclick=saveProgram;
+  $('clearProgramBtn').onclick=()=>{clearProgram();edit.programs=null;toast('الاستمارة جاهزة لبرنامج جديد')};
+  $('deleteAllProgramBtn').onclick=()=>deleteAll('programs');
+  
+  ['reportGender','reportSearch','reportTitle'].forEach(id=>$(id).oninput=()=>{buildReport()});
+  document.querySelectorAll('input[name="reportPick"]').forEach(r=>r.onchange=()=>{
+    if(r.checked){$('reportType').value=r.value;autoReportTitle();buildColumns();buildReport();}
+  });
+  $('reportType').onchange=()=>{
+    const pick=document.querySelector(`input[name="reportPick"][value="${$('reportType').value}"]`);
+    if(pick) pick.checked=true;
+    autoReportTitle();buildColumns();buildReport()
+  };
+  $('reportColumns').onchange=()=>{updateSelectedColumnsCount();buildReport()};
+  $('selectAllColumnsBtn').onclick=()=>setAllReportColumns(true);
+  $('clearColumnsBtn').onclick=()=>setAllReportColumns(false);
+  $('buildReportBtn').onclick=buildReport;
+  $('exportReportExcelBtn').onclick=exportReport;
+  $('printReportBtn').onclick=()=>{buildReport();setTimeout(()=>window.print(),100)};
+  
+  $('sigTypeSelect').onchange = handleSettingsSigTypeChange;
+  $('signatureFile').onchange = handleSignatureFileLoad;
+  
+  $('saveSettingsBtn').onclick=()=>{
+    data.settings.leaderName = $('leaderName').value;
+    data.settings.sigType = $('sigTypeSelect').value;
+    data.settings.signatureText = $('signatureText').value;
+    data.settings.sigImgBase64 = loadedSignatureImgBase64;
+    save();
+    buildReport();
+    toast('تم حفظ إعدادات الاعتماد والتوقيع الرسمي للمخرجات');
+  };
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  buildForm('employeeForm',employeeFields,'employees');
+  buildForm('leaderForm',leaderFields,'leaders');
+  buildForm('awardForm',awardFields,'awards');
+  buildForm('assetForm',assetFields,'assets');
+  buildProgramExtraForm();
+  bind();
+  autoReportTitle();
+  renderAll();
+  syncSettingsUI();
+  timer=setInterval(renderPrograms,1000);
+});
+
+window.editRecord=editRecord;window.deleteRecord=deleteRecord;window.editProgram=editProgram;window.deleteProgram=deleteProgram;window.restoreDeleted=restoreDeleted;window.removeDeleted=removeDeleted;window.editUser=editUser;window.deleteUser=deleteUser;window.deleteCustomField=deleteCustomField;
+</script>
+</body>
+</html>
